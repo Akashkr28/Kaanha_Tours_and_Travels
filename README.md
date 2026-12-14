@@ -223,19 +223,42 @@ After that, stop using the desktop app, so all invoices stay in one place. `~/Bi
 
 ---
 
-## Deployment
+## Deployment (Render + Neon)
 
-**One Node server (simplest).** On any Node host (Render, Railway, a VPS with PM2):
+The site runs on **Render** (one always-on web service in Singapore, the closest region to Jamshedpur) with a free **Neon** Postgres database, also in Singapore. `render.yaml` holds the Render setup; `.node-version` pins Node 22.
+
+Your private settings (letterhead, bank details, AI key) are in **`deploy/render.env`** on your computer. It is git-ignored, so it never goes to GitHub.
+
+### 1. Create the database (Neon, free)
+
+1. Sign up at [neon.tech](https://neon.tech) → **New project**. Region: **AWS Asia Pacific (Singapore)**.
+2. On the project dashboard, click **Connect**, turn on **Connection pooling**, and copy the connection string (it ends with `?sslmode=require`).
+3. Paste it into `deploy/render.env`, replacing `PASTE_YOUR_NEON_CONNECTION_STRING_HERE`.
+
+### 2. Copy your billing records into it
+
+Do this when you are ready to stop using the desktop app (it copies whatever is there at that moment):
 
 ```bash
-npm ci && npm run build && npm run db:migrate && npm start
+set -a; source deploy/render.env; set +a
+npm run db:migrate
+npm run billing:import-sqlite -- --from "$HOME/Library/Application Support/trip-billing-app/trip-billing.db"
 ```
 
-Express serves the prerendered pages, the billing admin, assets (cached for a year), `sitemap.xml` and the API from one process. Unknown URLs get the 404 page with a real 404 status.
+### 3. Create the Render service
 
-Billing needs this one-server setup (or another always-on Node host), because the admin API runs inside it.
+1. Push the code to GitHub (`main`).
+2. Sign up at [render.com](https://render.com) with your GitHub account → **New** → **Blueprint** → choose the `Kaanha_Tours_and_Travels` repository.
+3. Render reads `render.yaml` and asks for the values marked secret. Copy each one from `deploy/render.env` (`DATABASE_URL`, `COMPANY_*`, `BANK_*`, `ANTHROPIC_API_KEY`). `JWT_SECRET` is generated for you.
+4. Click **Apply** and add a payment card (Starter plan). The first build takes a few minutes; database tables are created automatically before each release.
+5. Open the address Render gives you (e.g. `https://kaanha-tours-and-travels.onrender.com`), try the site and log in at `/admin/` with your usual billing username and password.
 
----
+### 4. After the first deploy
+
+- Set `url` in `src/data/site.ts` to the live address (or your own domain) and push. Sitemap, robots.txt, share previews and search-engine data use it.
+- **Own domain:** in Render → your service → **Settings → Custom Domains**, add it and follow the DNS steps. For extra speed in India, you can put the domain on free **Cloudflare** first.
+- Every push to `main` deploys automatically. Logs are under **Logs** in Render.
+- Enquiries are saved in the database (table `Enquiry`); you can browse them in the Neon console's **Tables** view.
 
 ## Project structure
 

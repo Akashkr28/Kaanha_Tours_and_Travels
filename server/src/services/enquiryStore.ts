@@ -1,10 +1,11 @@
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
+import type { PrismaClient } from '@prisma/client';
 import type { Enquiry } from '../schema.js';
 
 /**
- * Storage interface for enquiries. The JSON file store is the default;
- * add a database-backed implementation (e.g. Postgres, MongoDB) with the same shape later.
+ * Storage interface for enquiries. In production enquiries go to Postgres
+ * (PrismaEnquiryStore); without DATABASE_URL (local development) they go to a JSON file.
  */
 export interface EnquiryStore {
   save(enquiry: Enquiry): Promise<void>;
@@ -41,5 +42,49 @@ export class JsonFileEnquiryStore implements EnquiryStore {
     const next = this.queue.then(run, run);
     this.queue = next.catch(() => undefined);
     return next;
+  }
+}
+
+/** Postgres store (via Prisma). Hosts like Render wipe local files on every deploy. */
+export class PrismaEnquiryStore implements EnquiryStore {
+  constructor(private readonly db: PrismaClient) {}
+
+  async save(e: Enquiry): Promise<void> {
+    await this.db.enquiry.create({
+      data: {
+        id: e.id,
+        createdAt: new Date(e.createdAt),
+        name: e.name,
+        phone: e.phone,
+        destination: e.destination ?? null,
+        need: e.need ?? null,
+        date: e.date ?? null,
+        travellers: e.travellers ?? null,
+        message: e.message ?? null,
+        packageSlug: e.packageSlug ?? null,
+        source: e.source,
+        ip: e.ip ?? null,
+        userAgent: e.userAgent ?? null,
+      },
+    });
+  }
+
+  async list(): Promise<Enquiry[]> {
+    const rows = await this.db.enquiry.findMany({ orderBy: { createdAt: 'desc' } });
+    return rows.map((r) => ({
+      id: r.id,
+      createdAt: r.createdAt.toISOString(),
+      name: r.name,
+      phone: r.phone,
+      destination: r.destination ?? undefined,
+      need: (r.need ?? undefined) as Enquiry['need'],
+      date: r.date ?? undefined,
+      travellers: r.travellers ?? undefined,
+      message: r.message ?? undefined,
+      packageSlug: r.packageSlug ?? undefined,
+      source: r.source,
+      ip: r.ip ?? undefined,
+      userAgent: r.userAgent ?? undefined,
+    }));
   }
 }

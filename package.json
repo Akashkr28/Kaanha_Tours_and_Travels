@@ -23,7 +23,7 @@
     "db:migrate:dev": "prisma migrate dev",
     "billing:create-admin": "tsx --env-file-if-exists=.env scripts/create-admin.ts",
     "billing:import-sqlite": "tsx --env-file-if-exists=.env scripts/import-billing-sqlite.ts",
-    "postinstall": "prisma generate && npm --prefix admin install --no-audit --no-fund",
+    "postinstall": "prisma generate && npm --prefix admin ci --include=dev --no-audit --no-fund",
     "qr": "tsx scripts/generate-qr.ts",
     "predev": "npm run qr"
   },

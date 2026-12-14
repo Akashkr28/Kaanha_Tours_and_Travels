@@ -1,0 +1,53 @@
+# Render Blueprint: one web service serving the website, the API and the billing admin.
+# Render → New → Blueprint → pick this repository. Values marked "sync: false" are asked for
+# during setup (paste them from deploy/render.env on your computer).
+services:
+  - type: web
+    name: kaanha-tours-and-travels
+    runtime: node
+    region: singapore # closest Render region to Jamshedpur
+    plan: starter # always on (the free plan sleeps after 15 minutes)
+    branch: main
+    autoDeploy: true
+    # devDependencies (Vite, TypeScript…) are needed to build, even with NODE_ENV=production
+    buildCommand: npm ci --include=dev && npm run build
+    # Create/update database tables before each new version goes live
+    preDeployCommand: npm run db:migrate
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 22.11.0
+      - key: NODE_ENV
+        value: production
+      # Neon Postgres connection string (Singapore region), with ?sslmode=require
+      - key: DATABASE_URL
+        sync: false
+      # Signs billing admin logins; Render generates a strong random value
+      - key: JWT_SECRET
+        generateValue: true
+      - key: COMPANY_NAME
+        value: Kaanha Tours and Travels
+      - key: COMPANY_ADDRESS
+        sync: false
+      - key: COMPANY_PHONE
+        sync: false
+      - key: COMPANY_EMAIL
+        sync: false
+      - key: COMPANY_GSTIN
+        sync: false
+      - key: BANK_NAME
+        sync: false
+      - key: BANK_ACCOUNT_HOLDER
+        sync: false
+      - key: BANK_ACCOUNT_NUMBER
+        sync: false
+      - key: BANK_IFSC
+        sync: false
+      - key: BANK_BRANCH
+        sync: false
+      # Optional AI helpers in billing; leave empty to switch them off
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: ANTHROPIC_MODEL
+        value: claude-sonnet-4-6

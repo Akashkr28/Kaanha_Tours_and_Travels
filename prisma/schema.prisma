@@ -169,3 +169,22 @@ model BusinessProfile {
   gstin     String?
   updatedAt DateTime @updatedAt
 }
+
+// Website enquiries (contact form and package enquiry boxes).
+model Enquiry {
+  id          String   @id
+  createdAt   DateTime @default(now())
+  name        String
+  phone       String
+  destination String?
+  need        String?
+  date        String? // travel date as entered, YYYY-MM-DD
+  travellers  Int?
+  message     String?
+  packageSlug String?
+  source      String
+  ip          String?
+  userAgent   String?
+
+  @@index([createdAt])
+}

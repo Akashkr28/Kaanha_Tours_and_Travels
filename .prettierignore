@@ -7,3 +7,4 @@ dist-ssr
 admin
 server/src/billing
 prisma/migrations
+deploy/render.env

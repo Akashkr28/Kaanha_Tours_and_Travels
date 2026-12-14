@@ -10,3 +10,4 @@ dist-ssr
 admin/node_modules
 admin/dist
 .claude
+deploy/render.env
