@@ -25,7 +25,9 @@
     "billing:import-sqlite": "tsx --env-file-if-exists=.env scripts/import-billing-sqlite.ts",
     "postinstall": "prisma generate && npm --prefix admin ci --include=dev --no-audit --no-fund",
     "qr": "tsx scripts/generate-qr.ts",
-    "predev": "npm run qr"
+    "predev": "npm run qr",
+    "neon:migrate": "node --env-file=deploy/render.env node_modules/prisma/build/index.js migrate deploy",
+    "neon:import": "tsx --env-file=deploy/render.env scripts/import-billing-sqlite.ts --from \"$HOME/Library/Application Support/trip-billing-app/trip-billing.db\""
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.32.1",

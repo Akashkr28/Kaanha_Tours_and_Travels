@@ -4,8 +4,11 @@ generator client {
 
 // Billing database (admin area at /admin). Postgres, e.g. Neon or Supabase.
 datasource db {
-  provider = "postgresql"
-  url      = env("DATABASE_URL")
+  provider  = "postgresql"
+  // Pooled connection (Neon "-pooler" host), used by the running site
+  url       = env("DATABASE_URL")
+  // Direct connection (same host without "-pooler"), used only for migrations
+  directUrl = env("DIRECT_URL")
 }
 
 // Single admin/staff login for this internal tool.

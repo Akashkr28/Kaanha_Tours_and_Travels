@@ -23,6 +23,9 @@ services:
       # Neon Postgres connection string (Singapore region), with ?sslmode=require
       - key: DATABASE_URL
         sync: false
+      # Same Neon string without "-pooler" in the host: used for database migrations
+      - key: DIRECT_URL
+        sync: false
       # Signs billing admin logins; Render generates a strong random value
       - key: JWT_SECRET
         generateValue: true

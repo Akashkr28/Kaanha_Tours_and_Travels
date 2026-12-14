@@ -234,22 +234,24 @@ Your private settings (letterhead, bank details, AI key) are in **`deploy/render
 1. Sign up at [neon.tech](https://neon.tech) → **New project**. Region: **AWS Asia Pacific (Singapore)**.
 2. On the project dashboard, click **Connect**, turn on **Connection pooling**, and copy the connection string (it ends with `?sslmode=require`).
 3. Paste it into `deploy/render.env`, replacing `PASTE_YOUR_NEON_CONNECTION_STRING_HERE`.
+4. Set `DIRECT_URL` in the same file to the same string **without `-pooler`** in the host name. Migrations need this direct connection; the site itself uses the pooled one.
 
 ### 2. Copy your billing records into it
 
 Do this when you are ready to stop using the desktop app (it copies whatever is there at that moment):
 
 ```bash
-set -a; source deploy/render.env; set +a
-npm run db:migrate
-npm run billing:import-sqlite -- --from "$HOME/Library/Application Support/trip-billing-app/trip-billing.db"
+npm run neon:migrate
+npm run neon:import
 ```
+
+Both read the connection strings from `deploy/render.env`. The import copies from the desktop app's data file and refuses to run if Neon already has billing data.
 
 ### 3. Create the Render service
 
 1. Push the code to GitHub (`main`).
 2. Sign up at [render.com](https://render.com) with your GitHub account → **New** → **Blueprint** → choose the `Kaanha_Tours_and_Travels` repository.
-3. Render reads `render.yaml` and asks for the values marked secret. Copy each one from `deploy/render.env` (`DATABASE_URL`, `COMPANY_*`, `BANK_*`, `ANTHROPIC_API_KEY`). `JWT_SECRET` is generated for you.
+3. Render reads `render.yaml` and asks for the values marked secret. Copy each one from `deploy/render.env` (`DATABASE_URL`, `DIRECT_URL`, `COMPANY_*`, `BANK_*`, `ANTHROPIC_API_KEY`). `JWT_SECRET` is generated for you.
 4. Click **Apply** and add a payment card (Starter plan). The first build takes a few minutes; database tables are created automatically before each release.
 5. Open the address Render gives you (e.g. `https://kaanha-tours-and-travels.onrender.com`), try the site and log in at `/admin/` with your usual billing username and password.
 
