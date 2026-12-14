@@ -83,6 +83,7 @@ export default function ProfitLoss() {
                   <th className="px-2 py-2 text-left font-medium">Month</th>
                   <th className="px-2 py-2 text-center font-medium">Invoices</th>
                   <th className="px-2 py-2 text-right font-medium">Revenue</th>
+                  <th className="px-2 py-2 text-right font-medium">of which car rent</th>
                   <th className="px-2 py-2 text-right font-medium">Vehicle cost</th>
                   <th className="px-2 py-2 text-right font-medium">Profit</th>
                   <th className="px-2 py-2 text-right font-medium">Received</th>
@@ -90,13 +91,14 @@ export default function ProfitLoss() {
               </thead>
               <tbody className="divide-y divide-slate-100">
                 {data.rows.map((row) => (
-                  <tr key={row.month} className={row.invoiceCount === 0 ? 'opacity-40' : ''}>
+                  <tr key={row.month} className={row.invoiceCount + (row.rentCount || 0) === 0 ? 'opacity-40' : ''}>
                     <td className="px-2 py-2 font-medium">{row.month}</td>
                     <td className="px-2 py-2 text-center text-slate-500">{row.invoiceCount}</td>
                     <td className="px-2 py-2 text-right">{row.revenue > 0 ? fmt(row.revenue) : '—'}</td>
+                    <td className="px-2 py-2 text-right text-slate-500">{row.rentRevenue > 0 ? fmt(row.rentRevenue) : '—'}</td>
                     <td className="px-2 py-2 text-right text-rose-600">{row.cost > 0 ? fmt(row.cost) : '—'}</td>
                     <td className={`px-2 py-2 text-right ${profitColor(row.profit)}`}>
-                      {row.invoiceCount > 0 ? fmt(row.profit) : '—'}
+                      {row.invoiceCount + (row.rentCount || 0) > 0 ? fmt(row.profit) : '—'}
                     </td>
                     <td className="px-2 py-2 text-right text-emerald-600">
                       {row.received > 0 ? fmt(row.received) : '—'}
@@ -109,6 +111,7 @@ export default function ProfitLoss() {
                   <td className="px-2 py-2">Total</td>
                   <td className="px-2 py-2 text-center">{data.totals.invoiceCount}</td>
                   <td className="px-2 py-2 text-right text-blue-700">{fmt(data.totals.revenue)}</td>
+                  <td className="px-2 py-2 text-right text-slate-600">{fmt(data.totals.rentRevenue || 0)}</td>
                   <td className="px-2 py-2 text-right text-rose-600">{fmt(data.totals.cost)}</td>
                   <td className={`px-2 py-2 text-right ${profitColor(data.totals.profit)}`}>
                     {fmt(data.totals.profit)}

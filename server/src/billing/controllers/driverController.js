@@ -57,7 +57,17 @@ export async function updateDriver(req, res, next) {
 
 export async function deleteDriver(req, res, next) {
   try {
-    await prisma.driver.delete({ where: { id: Number(req.params.id) } });
+    const id = Number(req.params.id);
+    const [trips, rentBills] = await Promise.all([
+      prisma.trip.count({ where: { driverId: id } }),
+      prisma.driverRentBill.count({ where: { driverId: id } }),
+    ]);
+    if (trips || rentBills) {
+      return res.status(409).json({
+        error: `This driver has ${trips} trip(s) and ${rentBills} car rent bill(s), so they can't be deleted.`,
+      });
+    }
+    await prisma.driver.delete({ where: { id } });
     res.status(204).end();
   } catch (err) {
     next(err);

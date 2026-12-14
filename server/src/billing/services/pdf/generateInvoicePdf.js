@@ -286,7 +286,7 @@ export function generateInvoicePdf(invoice, profile = {}) {
 }
 
 // ── Minimal amount-in-words (Indian number system) ─────────────────────────
-function amountInWords(amount) {
+export function amountInWords(amount) {
   const ones = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine',
     'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen'];
   const tens = ['', '', 'Twenty', 'Thirty', 'Forty', 'Fifty', 'Sixty', 'Seventy', 'Eighty', 'Ninety'];
@@ -322,3 +322,6 @@ function amountInWords(amount) {
 
   return result;
 }
+
+// Shared with the car rent bill PDF so both documents carry the same letterhead
+export { company, bank, BRAND_COLOR, LIGHT_BG };

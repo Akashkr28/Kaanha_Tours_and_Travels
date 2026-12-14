@@ -39,25 +39,27 @@ model Customer {
 }
 
 model Driver {
-  id        Int      @id @default(autoincrement())
+  id        Int              @id @default(autoincrement())
   name      String
   phone     String?
   licenseNo String?
   trips     Trip[]
-  createdAt DateTime @default(now())
+  rentBills DriverRentBill[]
+  createdAt DateTime         @default(now())
 }
 
 model Vehicle {
-  id               Int        @id @default(autoincrement())
+  id               Int              @id @default(autoincrement())
   name             String
   type             String
-  registration     String?    @unique
-  ownershipType    String     @default("OWN")   // OWN or RENTED
-  rentalCostPerKm  Float      @default(0)
-  rentalCostPerDay Float      @default(0)
+  registration     String?          @unique
+  ownershipType    String           @default("OWN") // OWN or RENTED
+  rentalCostPerKm  Float            @default(0)
+  rentalCostPerDay Float            @default(0)
   trips            Trip[]
   rateCards        RateCard[]
-  createdAt        DateTime   @default(now())
+  rentBills        DriverRentBill[]
+  createdAt        DateTime         @default(now())
 }
 
 // Admin-defined billing rates for a vehicle type. The most recent
@@ -76,36 +78,36 @@ model RateCard {
 }
 
 model Trip {
-  id              Int       @id @default(autoincrement())
-  customer        Customer  @relation(fields: [customerId], references: [id])
-  customerId      Int
-  driver          Driver?   @relation(fields: [driverId], references: [id])
-  driverId        Int?
-  vehicle         Vehicle   @relation(fields: [vehicleId], references: [id])
-  vehicleId       Int
+  id         Int      @id @default(autoincrement())
+  customer   Customer @relation(fields: [customerId], references: [id])
+  customerId Int
+  driver     Driver?  @relation(fields: [driverId], references: [id])
+  driverId   Int?
+  vehicle    Vehicle  @relation(fields: [vehicleId], references: [id])
+  vehicleId  Int
 
-  pickupLocation  String
-  dropLocation    String
-  route           String?
-  tripType        String    @default("ONE_WAY") // ONE_WAY or ROUND_TRIP
-  startDate       DateTime
-  endDate         DateTime
+  pickupLocation String
+  dropLocation   String
+  route          String?
+  tripType       String   @default("ONE_WAY") // ONE_WAY or ROUND_TRIP
+  startDate      DateTime
+  endDate        DateTime
 
-  totalKm         Float
-  startKm         Float?    @default(0)
-  endKm           Float?    @default(0)
-  nightHalts      Int       @default(0)
-  waitingHours    Float     @default(0)
-  tollCharges     Float     @default(0)
-  parkingCharges  Float     @default(0)
-  permitCharges   Float     @default(0)
+  totalKm        Float
+  startKm        Float? @default(0)
+  endKm          Float? @default(0)
+  nightHalts     Int    @default(0)
+  waitingHours   Float  @default(0)
+  tollCharges    Float  @default(0)
+  parkingCharges Float  @default(0)
+  permitCharges  Float  @default(0)
 
-  notes           String?
-  tripSummary     String?   // AI-generated invoice description line
+  notes       String?
+  tripSummary String? // AI-generated invoice description line
 
-  invoice         Invoice?
-  expenses        Expense[]
-  createdAt       DateTime  @default(now())
+  invoice   Invoice?
+  expenses  Expense[]
+  createdAt DateTime  @default(now())
 }
 
 model Invoice {
@@ -117,33 +119,33 @@ model Invoice {
   tripId        Int           @unique
   items         InvoiceItem[]
 
-  subtotal      Float
-  gstPercent    Float
-  taxAmount     Float
-  discountPerKm Float         @default(0)
-  additionalDiscount Float    @default(0)
-  discount      Float         @default(0)
-  advancePaid   Float         @default(0)
-  totalDue      Float
+  subtotal           Float
+  gstPercent         Float
+  taxAmount          Float
+  discountPerKm      Float @default(0)
+  additionalDiscount Float @default(0)
+  discount           Float @default(0)
+  advancePaid        Float @default(0)
+  totalDue           Float
 
   paymentTerms   String?
-  status         String        @default("DRAFT") // DRAFT, FINAL, SENT, PAID
-  paymentStatus  String        @default("PENDING") // PENDING or RECEIVED
+  status         String    @default("DRAFT") // DRAFT, FINAL, SENT, PAID
+  paymentStatus  String    @default("PENDING") // PENDING or RECEIVED
   paidAt         DateTime?
-  amountReceived Float         @default(0)
+  amountReceived Float     @default(0)
 
-  issuedAt      DateTime      @default(now())
-  createdAt     DateTime      @default(now())
+  issuedAt  DateTime @default(now())
+  createdAt DateTime @default(now())
 }
 
 // Individual billable line items on an invoice (km charge, driver
 // allowance, night halt, tolls, AI-suggested extras, etc.)
 model InvoiceItem {
-  id          Int      @id @default(autoincrement())
-  invoice     Invoice  @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+  id          Int     @id @default(autoincrement())
+  invoice     Invoice @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
   invoiceId   Int
   description String
-  quantity    Float    @default(1)
+  quantity    Float   @default(1)
   rate        Float
   amount      Float
 }
@@ -151,7 +153,7 @@ model InvoiceItem {
 model Expense {
   id          Int      @id @default(autoincrement())
   date        DateTime
-  category    String   // DRIVER_FEE, PETROL, MAINTENANCE, TOLL, PERMIT, OTHER
+  category    String // DRIVER_FEE, PETROL, MAINTENANCE, TOLL, PERMIT, OTHER
   description String
   amount      Float
   trip        Trip?    @relation(fields: [tripId], references: [id])
@@ -190,4 +192,42 @@ model Enquiry {
   userAgent   String?
 
   @@index([createdAt])
+}
+
+// Car rent charged to a driver who takes one of your cars for his own order:
+// days × rate per day, plus each toll as its own line, minus any advance.
+model DriverRentBill {
+  id             Int              @id @default(autoincrement())
+  billNumber     String           @unique // RENT-YYYY-NNNN, separate from customer invoices
+  driver         Driver           @relation(fields: [driverId], references: [id])
+  driverId       Int
+  vehicle        Vehicle?         @relation(fields: [vehicleId], references: [id])
+  vehicleId      Int?
+  purpose        String? // particulars: what the driver took the car for
+  startDate      DateTime
+  endDate        DateTime
+  days           Float
+  ratePerDay     Float            @default(1000)
+  rentAmount     Float
+  tollTotal      Float            @default(0)
+  advancePaid    Float            @default(0)
+  totalDue       Float
+  notes          String?
+  paymentStatus  String           @default("PENDING") // PENDING or RECEIVED
+  amountReceived Float            @default(0)
+  paidAt         DateTime?
+  issuedAt       DateTime         @default(now())
+  createdAt      DateTime         @default(now())
+  tolls          DriverRentToll[]
+
+  @@index([driverId])
+  @@index([issuedAt])
+}
+
+model DriverRentToll {
+  id          Int            @id @default(autoincrement())
+  bill        DriverRentBill @relation(fields: [billId], references: [id], onDelete: Cascade)
+  billId      Int
+  description String
+  amount      Float
 }

@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import { listDrivers, createDriver, updateDriver, deleteDriver } from '../api/client.js';
 
@@ -134,6 +135,8 @@ export default function Drivers() {
                     <span className="rounded-full bg-blue-50 px-2 py-0.5 text-xs text-blue-700">{driver._count?.trips ?? 0}</span>
                   </td>
                   <td className="px-2 py-2 whitespace-nowrap text-right">
+                    <Link to={`/driver-rent/new?driverId=${driver.id}`} className="text-emerald-700 hover:underline">Bill car rent</Link>
+                    {' · '}
                     <button type="button" className="text-blue-600 hover:underline" onClick={() => startEdit(driver)}>Edit</button>
                     {' · '}
                     <button type="button" className="text-red-600 hover:underline" onClick={() => handleDelete(driver.id)}>Delete</button>

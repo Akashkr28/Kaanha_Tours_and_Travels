@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import { getDashboardSummary } from '../api/client.js';
 
@@ -144,8 +145,15 @@ export default function Dashboard() {
             </thead>
             <tbody className="divide-y divide-slate-100">
               {pendingList.map((inv) => (
-                <tr key={inv.id}>
-                  <td className="px-2 py-2 font-mono text-xs">{inv.invoiceNumber}</td>
+                <tr key={`${inv.kind}-${inv.id}`}>
+                  <td className="px-2 py-2 font-mono text-xs">
+                    <Link
+                      to={inv.kind === 'RENT' ? `/driver-rent/${inv.id}` : `/invoices/${inv.id}`}
+                      className="text-blue-600 hover:underline"
+                    >
+                      {inv.invoiceNumber}
+                    </Link>
+                  </td>
                   <td className="px-2 py-2">{inv.customerName}</td>
                   <td className="px-2 py-2">{new Date(inv.issuedAt).toLocaleDateString('en-IN')}</td>
                   <td className="px-2 py-2 text-right">{fmt(inv.totalDue)}</td>

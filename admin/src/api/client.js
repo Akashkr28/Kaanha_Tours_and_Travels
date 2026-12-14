@@ -101,3 +101,14 @@ export const listExpenses = (params) => apiClient.get('/expenses', { params }).t
 export const createExpense = (data) => apiClient.post('/expenses', data).then((res) => res.data);
 export const updateExpense = (id, data) => apiClient.put(`/expenses/${id}`, data).then((res) => res.data);
 export const deleteExpense = (id) => apiClient.delete(`/expenses/${id}`).then((res) => res.data);
+
+// Driver car rent bills
+export const listRentBills = (params) => apiClient.get('/driver-rent', { params }).then((res) => res.data);
+export const getRentBill = (id) => apiClient.get(`/driver-rent/${id}`).then((res) => res.data);
+export const createRentBill = (data) => apiClient.post('/driver-rent', data).then((res) => res.data);
+export const updateRentBill = (id, data) => apiClient.put(`/driver-rent/${id}`, data).then((res) => res.data);
+export const updateRentPayment = (id, data) =>
+  apiClient.put(`/driver-rent/${id}/payment`, data).then((res) => res.data);
+export const deleteRentBill = (id) => apiClient.delete(`/driver-rent/${id}`).then((res) => res.data);
+export const fetchRentBillPdf = (id) =>
+  apiClient.get(`/driver-rent/${id}/pdf`, { responseType: 'blob' }).then((res) => res.data);

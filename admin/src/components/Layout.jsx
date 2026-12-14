@@ -9,6 +9,7 @@ const navItems = [
   { to: '/new-trip', label: 'New Trip' },
   { to: '/trips', label: 'All Trips' },
   { to: '/invoices', label: 'Invoices' },
+  { to: '/driver-rent', label: 'Driver Car Rent' },
   { to: '/pnl', label: 'Profit & Loss' },
   { to: '/expenses', label: 'Expenses' },
   { to: '/customers', label: 'Customers' },

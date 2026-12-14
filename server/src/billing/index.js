@@ -20,6 +20,7 @@ import aiRouter from './routes/ai.routes.js';
 import dashboardRouter from './routes/dashboard.routes.js';
 import expensesRouter from './routes/expenses.routes.js';
 import driversRouter from './routes/drivers.routes.js';
+import driverRentRouter from './routes/driverRent.routes.js';
 
 const WEAK_SECRETS = new Set(['', 'change-this-to-a-long-random-string', 'change-me', 'secret']);
 
@@ -79,6 +80,7 @@ export function createBillingRouter() {
   router.use('/dashboard', dashboardRouter);
   router.use('/expenses', expensesRouter);
   router.use('/drivers', driversRouter);
+  router.use('/driver-rent', driverRentRouter);
 
   router.use(notFoundHandler);
   router.use(errorHandler);
