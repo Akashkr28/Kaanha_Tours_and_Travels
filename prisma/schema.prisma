@@ -1,0 +1,171 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+// Billing database (admin area at /admin). Postgres, e.g. Neon or Supabase.
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// Single admin/staff login for this internal tool.
+model User {
+  id           Int      @id @default(autoincrement())
+  username     String   @unique
+  passwordHash String
+  name         String?
+  createdAt    DateTime @default(now())
+}
+
+model Customer {
+  id        Int       @id @default(autoincrement())
+  name      String
+  aliasName String?
+  phone     String?
+  email     String?
+  gstin     String?
+  address   String?
+  address1  String?
+  address2  String?
+  city      String?
+  state     String?
+  pincode   String?
+  trips     Trip[]
+  invoices  Invoice[]
+  createdAt DateTime  @default(now())
+}
+
+model Driver {
+  id        Int      @id @default(autoincrement())
+  name      String
+  phone     String?
+  licenseNo String?
+  trips     Trip[]
+  createdAt DateTime @default(now())
+}
+
+model Vehicle {
+  id               Int        @id @default(autoincrement())
+  name             String
+  type             String
+  registration     String?    @unique
+  ownershipType    String     @default("OWN")   // OWN or RENTED
+  rentalCostPerKm  Float      @default(0)
+  rentalCostPerDay Float      @default(0)
+  trips            Trip[]
+  rateCards        RateCard[]
+  createdAt        DateTime   @default(now())
+}
+
+// Admin-defined billing rates for a vehicle type. The most recent
+// effectiveFrom entry for a vehicle is used when invoicing new trips.
+model RateCard {
+  id              Int      @id @default(autoincrement())
+  vehicle         Vehicle  @relation(fields: [vehicleId], references: [id])
+  vehicleId       Int
+  perKmRate       Float
+  driverAllowance Float
+  nightHaltFee    Float
+  waitingFeePerHr Float
+  gstPercent      Float
+  effectiveFrom   DateTime @default(now())
+  createdAt       DateTime @default(now())
+}
+
+model Trip {
+  id              Int       @id @default(autoincrement())
+  customer        Customer  @relation(fields: [customerId], references: [id])
+  customerId      Int
+  driver          Driver?   @relation(fields: [driverId], references: [id])
+  driverId        Int?
+  vehicle         Vehicle   @relation(fields: [vehicleId], references: [id])
+  vehicleId       Int
+
+  pickupLocation  String
+  dropLocation    String
+  route           String?
+  tripType        String    @default("ONE_WAY") // ONE_WAY or ROUND_TRIP
+  startDate       DateTime
+  endDate         DateTime
+
+  totalKm         Float
+  startKm         Float?    @default(0)
+  endKm           Float?    @default(0)
+  nightHalts      Int       @default(0)
+  waitingHours    Float     @default(0)
+  tollCharges     Float     @default(0)
+  parkingCharges  Float     @default(0)
+  permitCharges   Float     @default(0)
+
+  notes           String?
+  tripSummary     String?   // AI-generated invoice description line
+
+  invoice         Invoice?
+  expenses        Expense[]
+  createdAt       DateTime  @default(now())
+}
+
+model Invoice {
+  id            Int           @id @default(autoincrement())
+  invoiceNumber String        @unique
+  customer      Customer      @relation(fields: [customerId], references: [id])
+  customerId    Int
+  trip          Trip          @relation(fields: [tripId], references: [id])
+  tripId        Int           @unique
+  items         InvoiceItem[]
+
+  subtotal      Float
+  gstPercent    Float
+  taxAmount     Float
+  discountPerKm Float         @default(0)
+  additionalDiscount Float    @default(0)
+  discount      Float         @default(0)
+  advancePaid   Float         @default(0)
+  totalDue      Float
+
+  paymentTerms   String?
+  status         String        @default("DRAFT") // DRAFT, FINAL, SENT, PAID
+  paymentStatus  String        @default("PENDING") // PENDING or RECEIVED
+  paidAt         DateTime?
+  amountReceived Float         @default(0)
+
+  issuedAt      DateTime      @default(now())
+  createdAt     DateTime      @default(now())
+}
+
+// Individual billable line items on an invoice (km charge, driver
+// allowance, night halt, tolls, AI-suggested extras, etc.)
+model InvoiceItem {
+  id          Int      @id @default(autoincrement())
+  invoice     Invoice  @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+  invoiceId   Int
+  description String
+  quantity    Float    @default(1)
+  rate        Float
+  amount      Float
+}
+
+model Expense {
+  id          Int      @id @default(autoincrement())
+  date        DateTime
+  category    String   // DRIVER_FEE, PETROL, MAINTENANCE, TOLL, PERMIT, OTHER
+  description String
+  amount      Float
+  trip        Trip?    @relation(fields: [tripId], references: [id])
+  tripId      Int?
+  createdAt   DateTime @default(now())
+}
+
+// Proprietor / user profile details shown on the invoice letterhead,
+// directly below the company name. Single-row table (id = 1).
+model BusinessProfile {
+  id        Int      @id @default(autoincrement())
+  name      String?
+  contactNo String?
+  email     String?
+  address   String?
+  panNo     String?
+  aadharNo  String?
+  gstin     String?
+  updatedAt DateTime @updatedAt
+}

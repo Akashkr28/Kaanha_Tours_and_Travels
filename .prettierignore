@@ -1,0 +1,9 @@
+dist
+server/dist
+server/data
+node_modules
+package-lock.json
+dist-ssr
+admin
+server/src/billing
+prisma/migrations

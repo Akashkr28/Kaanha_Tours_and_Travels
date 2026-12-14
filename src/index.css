@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-heading tracking-tight text-ink;
+  }
+  :focus-visible {
+    @apply outline-none ring-2 ring-saffron ring-offset-2 ring-offset-page;
+  }
+}
+
+@layer components {
+  .container-site {
+    @apply mx-auto w-full max-w-content px-5 sm:px-gutter;
+  }
+  .btn {
+    @apply inline-flex min-h-tap items-center justify-center gap-2 rounded-pill px-6 py-2.5 text-[15px] font-semibold transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-primary {
+    @apply btn bg-saffron text-teal-dark hover:bg-[#F5B266];
+  }
+  .btn-teal {
+    @apply btn bg-teal text-white hover:bg-teal-panel;
+  }
+  .btn-whatsapp {
+    @apply btn bg-whatsapp-deep text-white hover:bg-[#135C3D];
+  }
+  .btn-outline {
+    @apply btn border border-line bg-white text-ink hover:border-teal;
+  }
+  .btn-ghost-light {
+    @apply btn border border-white/40 text-white hover:bg-white/10;
+  }
+  .field-label {
+    @apply mb-1.5 block text-sm font-medium text-ink;
+  }
+  .field {
+    @apply block min-h-tap w-full rounded-input border border-line bg-white px-4 py-2.5 text-[15px] text-ink placeholder:text-muted/80 focus:border-teal focus-visible:ring-offset-0;
+  }
+  .card {
+    @apply rounded-card border border-line bg-white;
+  }
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.14em];
+  }
+  .section {
+    @apply py-16 sm:py-20;
+  }
+  .section-title {
+    @apply text-[28px] font-bold leading-tight sm:text-4xl;
+  }
+}
