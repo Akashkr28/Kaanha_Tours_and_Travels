@@ -9,6 +9,7 @@ const emptyProfile = {
   panNo: '',
   aadharNo: '',
   gstin: '',
+  upiId: '',
 };
 
 export default function Settings() {
@@ -27,6 +28,7 @@ export default function Settings() {
         panNo: profile.panNo || '',
         aadharNo: profile.aadharNo || '',
         gstin: profile.gstin || '',
+        upiId: profile.upiId || '',
       }))
       .catch((err) => setError(err.response?.data?.error || err.message));
   }, []);
@@ -83,6 +85,20 @@ export default function Settings() {
           <div>
             <label className="field-label">GSTIN (shown on invoice PDF)</label>
             <input className="field-input font-mono uppercase" placeholder="22AAAAA0000A1Z5" value={form.gstin} onChange={(e) => setForm({ ...form, gstin: e.target.value })} />
+          </div>
+          <div className="sm:col-span-2">
+            <label className="field-label" htmlFor="upiId">UPI ID for payments (optional)</label>
+            <input
+              id="upiId"
+              className="field-input font-mono"
+              placeholder="yourname@idfcbank"
+              value={form.upiId}
+              onChange={(e) => setForm({ ...form, upiId: e.target.value.trim() })}
+            />
+            <p className="mt-1 text-xs text-slate-500">
+              When set, unpaid driver car rent bills show a &ldquo;scan to pay&rdquo; UPI QR (with the amount
+              filled in) instead of your bank details. Leave empty to keep showing bank details.
+            </p>
           </div>
           <div className="sm:col-span-2">
             <label className="field-label">Address</label>

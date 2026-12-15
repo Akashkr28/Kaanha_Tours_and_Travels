@@ -112,3 +112,4 @@ export const updateRentPayment = (id, data) =>
 export const deleteRentBill = (id) => apiClient.delete(`/driver-rent/${id}`).then((res) => res.data);
 export const fetchRentBillPdf = (id) =>
   apiClient.get(`/driver-rent/${id}/pdf`, { responseType: 'blob' }).then((res) => res.data);
+export const getRentBillUpiQr = (id) => apiClient.get(`/driver-rent/${id}/upi-qr`).then((res) => res.data);

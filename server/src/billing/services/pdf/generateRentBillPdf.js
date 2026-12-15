@@ -7,8 +7,11 @@ const formatDate = (date) =>
   new Date(date).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
 const formatDays = (d) => (Number.isInteger(Number(d)) ? String(d) : Number(d).toFixed(1));
 
-/** Car rent bill for a driver: same letterhead as customer invoices. */
-export function generateRentBillPdf(bill, profile = {}) {
+/**
+ * Car rent bill for a driver: same letterhead as customer invoices.
+ * `upi` ({ link, upiId, png }) puts a "scan to pay" UPI QR in place of the bank details.
+ */
+export function generateRentBillPdf(bill, profile = {}, upi = null) {
   const doc = new PDFDocument({ size: 'A4', margin: 0, bufferPages: true });
   const { driver, vehicle, tolls = [] } = bill;
   const W = 595;
@@ -142,8 +145,33 @@ export function generateRentBillPdf(bill, profile = {}) {
     rowY += doc.heightOfString(bill.notes, { width: (W - MARGIN * 2) * 0.6 }) + 10;
   }
 
-  // ── Bank details ───────────────────────────────────────────────────────────
-  if (bank.accountNumber) {
+  // ── How to pay: paid note, UPI QR, or bank details ─────────────────────────
+  if (bill.paymentStatus === 'RECEIVED') {
+    doc.rect(MARGIN, rowY, (W - MARGIN * 2) * 0.56, 30).fill('#ecfdf5');
+    doc.fillColor('#047857').fontSize(10).font('Helvetica-Bold')
+      .text(`PAYMENT RECEIVED: ${formatCurrency(bill.amountReceived || bill.totalDue)}`, MARGIN + 8, rowY + 6);
+    if (bill.paidAt) {
+      doc.font('Helvetica').fontSize(8.5).text(`on ${formatDate(bill.paidAt)}`, MARGIN + 8, rowY + 18);
+    }
+    rowY += 40;
+  } else if (upi?.png) {
+    const boxW = (W - MARGIN * 2) * 0.56;
+    doc.rect(MARGIN, rowY, boxW, 8).fill(BRAND_COLOR);
+    doc.fillColor('#fff').fontSize(8).font('Helvetica-Bold').text('SCAN TO PAY (UPI)', MARGIN + 4, rowY + 1);
+    const qrY = rowY + 14;
+    const qrSize = 112;
+    doc.rect(MARGIN, qrY, qrSize + 8, qrSize + 8).stroke('#cbd5e1');
+    doc.image(upi.png, MARGIN + 4, qrY + 4, { width: qrSize, height: qrSize });
+    const tx = MARGIN + qrSize + 20;
+    const tw = boxW - qrSize - 20;
+    doc.fillColor('#1e293b').fontSize(10).font('Helvetica-Bold').text(`Amount: ${formatCurrency(bill.totalDue)}`, tx, qrY + 8, { width: tw });
+    doc.font('Helvetica').fontSize(9).fillColor('#334155')
+      .text(`UPI ID: ${upi.upiId}`, tx, qrY + 26, { width: tw })
+      .text(`Note: ${bill.billNumber}`, tx, qrY + 40, { width: tw })
+      .fillColor('#64748b').fontSize(8)
+      .text('Scan with any UPI app (GPay, PhonePe, Paytm, BHIM). The amount fills in automatically.', tx, qrY + 58, { width: tw });
+    rowY = qrY + qrSize + 16;
+  } else if (bank.accountNumber) {
     const bankBoxW = (W - MARGIN * 2) * 0.56;
     doc.rect(MARGIN, rowY, bankBoxW, 8).fill(BRAND_COLOR);
     doc.fillColor('#fff').fontSize(8).font('Helvetica-Bold').text('BANK DETAILS', MARGIN + 4, rowY + 1);

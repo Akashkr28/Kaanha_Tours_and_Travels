@@ -172,6 +172,8 @@ model BusinessProfile {
   panNo     String?
   aadharNo  String?
   gstin     String?
+  // UPI ID (VPA) for the "scan to pay" QR on car rent bills, e.g. name@idfcbank. Optional.
+  upiId     String?
   updatedAt DateTime @updatedAt
 }
 

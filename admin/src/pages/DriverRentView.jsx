@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { deleteRentBill, fetchRentBillPdf, getRentBill, updateRentPayment } from '../api/client.js';
+import { deleteRentBill, fetchRentBillPdf, getRentBill, getRentBillUpiQr, updateRentPayment } from '../api/client.js';
 
 const fmt = (v) => `Rs. ${Number(v || 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 const date = (d) => new Date(d).toLocaleDateString('en-IN');
@@ -13,6 +13,16 @@ export default function DriverRentView() {
   const [busy, setBusy] = useState('');
   const [received, setReceived] = useState('');
   const [paidOn, setPaidOn] = useState(new Date().toISOString().slice(0, 10));
+  const [upiQr, setUpiQr] = useState(null);
+
+  // Scan-to-pay QR for unpaid bills (refreshes when the amount or payment status changes)
+  useEffect(() => {
+    if (!bill || bill.paymentStatus !== 'PENDING') {
+      setUpiQr(null);
+      return;
+    }
+    getRentBillUpiQr(id).then(setUpiQr).catch(() => setUpiQr(null));
+  }, [id, bill?.paymentStatus, bill?.totalDue]);
 
   useEffect(() => {
     getRentBill(id)
@@ -154,6 +164,23 @@ export default function DriverRentView() {
             </button>
           </div>
         ) : (
+          <>
+          {upiQr?.available && (
+            <div className="mb-4 flex flex-wrap items-center gap-4 rounded-md border border-slate-200 bg-slate-50 p-3">
+              {/* SVG generated on our own server by the qrcode library */}
+              <div className="h-40 w-40 shrink-0 bg-white p-1" dangerouslySetInnerHTML={{ __html: upiQr.svg }} />
+              <div className="text-sm text-slate-700">
+                <p className="text-base font-semibold text-slate-900">Scan to pay {fmt(upiQr.amount)}</p>
+                <p>UPI ID: <span className="font-mono">{upiQr.upiId}</span></p>
+                <p className="mt-1 text-xs text-slate-500">Any UPI app fills in the amount and bill number.</p>
+              </div>
+            </div>
+          )}
+          {upiQr && !upiQr.available && upiQr.reason === 'no-upi-id' && (
+            <p className="mb-3 text-xs text-slate-500">
+              Tip: add your UPI ID in <Link to="/settings" className="text-blue-600 hover:underline">Settings</Link> to show a scan-to-pay QR here and on the PDF.
+            </p>
+          )}
           <div className="flex flex-wrap items-end gap-3">
             <div>
               <label className="field-label" htmlFor="received">Amount received (Rs.)</label>
@@ -167,6 +194,7 @@ export default function DriverRentView() {
               Mark as received
             </button>
           </div>
+          </>
         )}
       </div>
     </div>

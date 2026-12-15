@@ -1,6 +1,19 @@
 import { prisma } from '../config/db.js';
 import { calculateRentBill, rentDays } from '../services/billing/calculateRentBill.js';
 import { generateRentBillPdf } from '../services/pdf/generateRentBillPdf.js';
+import { buildUpiLink, upiQrPng, upiQrSvg } from '../services/payments/upiQr.js';
+import { company } from '../services/pdf/generateInvoicePdf.js';
+
+/** UPI payment link for a bill, or null when no UPI ID is set or nothing is due. */
+function upiLinkFor(bill, profile) {
+  if (!profile?.upiId || !(bill.totalDue > 0)) return null;
+  return buildUpiLink({
+    upiId: profile.upiId,
+    payeeName: company.name,
+    amount: bill.totalDue,
+    note: `${bill.billNumber} car rent`,
+  });
+}
 
 const include = {
   driver: true,
@@ -170,11 +183,29 @@ export async function downloadRentBillPdf(req, res, next) {
     const bill = await prisma.driverRentBill.findUnique({ where: { id: Number(req.params.id) }, include });
     if (!bill) return res.status(404).json({ error: 'Car rent bill not found' });
     const profile = await prisma.businessProfile.findFirst();
-    const doc = generateRentBillPdf(bill, profile);
+    // Unpaid bills get a UPI QR (with the amount filled in) in place of the bank details
+    const upiLink = bill.paymentStatus === 'PENDING' ? upiLinkFor(bill, profile) : null;
+    const upi = upiLink ? { link: upiLink, upiId: profile.upiId, png: await upiQrPng(upiLink) } : null;
+    const doc = generateRentBillPdf(bill, profile, upi);
     res.setHeader('Content-Type', 'application/pdf');
     res.setHeader('Content-Disposition', `attachment; filename="${bill.billNumber}.pdf"`);
     doc.pipe(res);
     doc.end();
+  } catch (err) {
+    next(err);
+  }
+}
+
+/** QR for the bill page in the admin, so a driver can scan it off the screen. */
+export async function getRentBillUpiQr(req, res, next) {
+  try {
+    const bill = await prisma.driverRentBill.findUnique({ where: { id: Number(req.params.id) } });
+    if (!bill) return res.status(404).json({ error: 'Car rent bill not found' });
+    if (bill.paymentStatus !== 'PENDING') return res.json({ available: false, reason: 'paid' });
+    const profile = await prisma.businessProfile.findFirst();
+    const link = upiLinkFor(bill, profile);
+    if (!link) return res.json({ available: false, reason: profile?.upiId ? 'nothing-due' : 'no-upi-id' });
+    res.json({ available: true, upiId: profile.upiId, amount: bill.totalDue, svg: await upiQrSvg(link) });
   } catch (err) {
     next(err);
   }
