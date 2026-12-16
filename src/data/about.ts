@@ -1,12 +1,29 @@
-import { photos } from './images';
 import { site } from './site';
 
 /** Content for the About page. Replace every [PLACEHOLDER] with real details. */
 export const about = {
-  storyPhoto: photos.groupHill,
+  /**
+   * The proprietor, shown in "Our story". To add the photo, put a portrait (vertical, ideally
+   * 4:5) in public/images/ and set `photo` to its path, e.g. '/images/abhay-kumar-singh.jpg'.
+   * While `photo` is empty, a monogram card is shown instead.
+   */
+  proprietor: {
+    name: 'Abhay Kumar Singh',
+    role: 'Proprietor',
+    photo: '' as string,
+    quote: 'Every passenger who sits in a Kaanha car should feel they are travelling with family.',
+  },
   story: [
-    'Kaanha Tours and Travels started in Jamshedpur with a simple idea: plan every trip the way you would plan one for your own family. That means honest fares, clean cars, careful drivers and a phone that is always answered.',
-    `We started in June 2026 and have completed ${site.tripsCompleted} successful trips so far, from local runs to outstation journeys, including regular trips for ${site.trustedBy.namedClient || site.trustedBy.unnamedClient}. [Add who started Kaanha and why, in a sentence or two.]`,
+    'Kaanha Tours and Travels began as a small dream of Abhay Kumar Singh. After retiring from Prabhat Khabar, one of the leading newspapers of Jharkhand, Abhay Kumar Singh wanted to build something new: the first business foundation for a middle-class family, and a spark to do something great.',
+    'It started with our first car, a Maruti Suzuki Ertiga VXI. Our first client, and our very first trip, came from Prabhat Khabar, the same newspaper where the journey began.',
+    `What makes us different is simple: Kaanha is a family business, so every booking is personal. You get one clear fare up front, a clean and checked car, a careful driver, and a phone that is answered day and night. Since June 2026 we have completed ${site.tripsCompleted} trips this way, and we plan every one as if our own family were on board.`,
+  ],
+  /** Milestones shown under the story. Only real events. */
+  milestones: [
+    { label: 'The dream', text: 'A retirement from Prabhat Khabar becomes the start of a family business' },
+    { label: 'First car', text: 'A Maruti Suzuki Ertiga VXI joins as our first vehicle' },
+    { label: 'June 2026', text: 'Our first trip, for our first client, Prabhat Khabar' },
+    { label: 'Today', text: `${site.tripsCompleted} successful trips and growing` },
   ],
   promises: [
     {
@@ -31,7 +48,7 @@ export const about = {
   ],
   /** Team members. Leave `photo` empty to show initials. */
   team: [
-    { name: '[TEAM MEMBER NAME]', role: '[ROLE, e.g. Founder]', photo: '' },
+    { name: 'Abhay Kumar Singh', role: 'Proprietor', photo: '' },
     { name: '[TEAM MEMBER NAME]', role: '[ROLE, e.g. Tour planner]', photo: '' },
     { name: '[TEAM MEMBER NAME]', role: '[ROLE, e.g. Fleet manager]', photo: '' },
     { name: '[TEAM MEMBER NAME]', role: '[ROLE, e.g. Driver]', photo: '' },

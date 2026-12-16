@@ -1,7 +1,6 @@
 import { Quote } from 'lucide-react';
 import Seo from '../components/Seo';
 import PageBanner from '../components/PageBanner';
-import Img from '../components/Img';
 import Reveal from '../components/Reveal';
 import SectionHeading from '../components/SectionHeading';
 import ContactCta from '../components/ContactCta';
@@ -9,11 +8,12 @@ import { about } from '../data/about';
 import { initials } from '../lib/format';
 
 export default function About() {
+  const { proprietor } = about;
   return (
     <>
       <Seo
         title="About us"
-        description="Kaanha Tours and Travels is a Jamshedpur travel agency that plans every trip the way you would plan one for your own family."
+        description="The story of Kaanha Tours and Travels: a family car hire business in Jamshedpur started by Abhay Kumar Singh, who plans every trip the way you would plan one for your own family."
       />
       <PageBanner
         title="About Kaanha Tours"
@@ -22,26 +22,81 @@ export default function About() {
       />
 
       <section aria-labelledby="story-title" className="section">
-        <div className="container-site grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+        <div className="container-site grid gap-10 lg:grid-cols-[5fr_7fr] lg:gap-16">
           <Reveal>
-            <Img
-              photo={about.storyPhoto}
-              width={800}
-              ratio={4 / 3}
-              sizes="(min-width: 1024px) 600px, 100vw"
-              className="aspect-[4/3] w-full rounded-card-lg"
-            />
+            <figure className="mx-auto max-w-sm lg:sticky lg:top-28 lg:max-w-none">
+              <div className="relative">
+                <span
+                  aria-hidden="true"
+                  className="absolute -bottom-3 -left-3 h-full w-full rounded-card-lg bg-saffron/25"
+                />
+                {proprietor.photo ? (
+                  <img
+                    src={proprietor.photo}
+                    alt={`Portrait of ${proprietor.name}, ${proprietor.role.toLowerCase()} of Kaanha Tours and Travels`}
+                    width={640}
+                    height={800}
+                    loading="lazy"
+                    decoding="async"
+                    className="relative aspect-[4/5] w-full rounded-card-lg bg-line/60 object-cover"
+                  />
+                ) : (
+                  <div className="relative flex aspect-[4/5] w-full flex-col items-center justify-center rounded-card-lg bg-teal pb-8 text-center">
+                    <span
+                      aria-hidden="true"
+                      className="flex h-32 w-32 items-center justify-center rounded-full border-2 border-saffron/60 font-heading text-5xl font-bold text-saffron"
+                    >
+                      {initials(proprietor.name)}
+                    </span>
+                    <span className="mt-5 text-sm font-semibold uppercase tracking-widest text-white/70">
+                      Since 2026
+                    </span>
+                  </div>
+                )}
+              </div>
+              <figcaption className="relative mx-4 -mt-8 rounded-card bg-white p-4 text-center shadow-lg sm:mx-8">
+                <span className="block font-heading text-lg font-bold">{proprietor.name}</span>
+                <span className="text-sm text-muted">
+                  {proprietor.role}, Kaanha Tours and Travels
+                </span>
+              </figcaption>
+            </figure>
           </Reveal>
           <div>
             <p className="eyebrow text-saffron-deep">Our story</p>
             <h2 id="story-title" className="section-title mt-2">
-              Planned like family, since day one
+              From a small dream to the open road
             </h2>
             {about.story.map((p) => (
               <p key={p} className="mt-4 text-[17px] leading-relaxed text-muted">
                 {p}
               </p>
             ))}
+            <figure className="mt-8 rounded-card border-l-4 border-saffron bg-saffron/10 p-6">
+              <Quote className="h-6 w-6 text-saffron-deep" aria-hidden="true" />
+              <blockquote className="mt-3 font-heading text-xl font-semibold leading-snug sm:text-2xl">
+                “{proprietor.quote}”
+              </blockquote>
+              <figcaption className="mt-3 text-sm font-semibold text-muted">
+                — {proprietor.name}, {proprietor.role}
+              </figcaption>
+            </figure>
+            <ol aria-label="Our journey so far" className="mt-10 grid gap-6 sm:grid-cols-2">
+              {about.milestones.map((m, i) => (
+                <li key={m.label} className="relative border-l-2 border-line pl-5">
+                  <span
+                    aria-hidden="true"
+                    className={`absolute -left-[7px] top-1 h-3 w-3 rounded-full ${
+                      i === about.milestones.length - 1 ? 'bg-saffron' : 'bg-teal'
+                    }`}
+                  />
+                  <span className="block text-sm font-bold uppercase tracking-wide text-saffron-deep">
+                    {m.label}
+                  </span>
+                  <span className="mt-1 block leading-relaxed">{m.text}</span>
+                </li>
+              ))}
+            </ol>
           </div>
         </div>
       </section>
