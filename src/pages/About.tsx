@@ -1,4 +1,4 @@
-import { Quote } from 'lucide-react';
+import { MessageCircle, Quote, Star } from 'lucide-react';
 import Seo from '../components/Seo';
 import PageBanner from '../components/PageBanner';
 import Reveal from '../components/Reveal';
@@ -6,9 +6,12 @@ import SectionHeading from '../components/SectionHeading';
 import ContactCta from '../components/ContactCta';
 import { about } from '../data/about';
 import { initials } from '../lib/format';
+import { whatsappLink } from '../data/site';
 
 export default function About() {
   const { proprietor } = about;
+  // Placeholder entries (text in [SQUARE BRACKETS]) are never shown to visitors
+  const reviews = about.reviews.filter((r) => !r.quote.trim().startsWith('['));
   return (
     <>
       <Seo
@@ -163,22 +166,63 @@ export default function About() {
       <section aria-labelledby="reviews-title" className="section bg-white">
         <div className="container-site">
           <SectionHeading id="reviews-title" eyebrow="Reviews" title="What travellers say" />
-          <ul className="mt-10 grid gap-6 md:grid-cols-3">
-            {about.reviews.map((r, i) => (
-              <li key={i}>
-                <figure className="flex h-full flex-col rounded-card border border-line bg-page p-6">
-                  <Quote className="h-7 w-7 text-saffron-deep" aria-hidden="true" />
-                  <blockquote className="mt-4 flex-1 text-[17px] leading-relaxed">
-                    {r.quote}
-                  </blockquote>
-                  <figcaption className="mt-5 border-t border-line pt-4">
-                    <span className="block font-semibold">{r.name}</span>
-                    <span className="text-sm text-muted">{r.trip}</span>
-                  </figcaption>
-                </figure>
-              </li>
-            ))}
-          </ul>
+          {reviews.length > 0 ? (
+            <ul className="mt-10 grid gap-6 md:grid-cols-3">
+              {reviews.map((r, i) => (
+                <li key={i}>
+                  <figure className="flex h-full flex-col rounded-card border border-line bg-page p-6">
+                    <Quote className="h-7 w-7 text-saffron-deep" aria-hidden="true" />
+                    <blockquote className="mt-4 flex-1 text-[17px] leading-relaxed">
+                      {r.quote}
+                    </blockquote>
+                    <figcaption className="mt-5 border-t border-line pt-4">
+                      <span className="block font-semibold">{r.name}</span>
+                      <span className="text-sm text-muted">{r.trip}</span>
+                    </figcaption>
+                  </figure>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <Reveal>
+              <div className="relative mx-auto mt-10 max-w-3xl overflow-hidden rounded-card-lg border border-line bg-page px-6 py-12 text-center sm:px-12">
+                <Quote
+                  aria-hidden="true"
+                  className="absolute -left-4 -top-4 h-32 w-32 rotate-180 text-saffron/15"
+                />
+                <Quote
+                  aria-hidden="true"
+                  className="absolute -bottom-4 -right-4 h-32 w-32 text-saffron/15"
+                />
+                <div className="relative">
+                  <div className="flex justify-center gap-1" aria-hidden="true">
+                    {[0, 1, 2, 3, 4].map((i) => (
+                      <Star key={i} className="h-6 w-6 text-saffron" strokeWidth={1.8} />
+                    ))}
+                  </div>
+                  <p className="mt-5 font-heading text-3xl font-bold sm:text-4xl">
+                    Reviews coming soon<span className="text-saffron-deep">…</span>
+                  </p>
+                  <p className="mx-auto mt-3 max-w-xl text-[17px] leading-relaxed text-muted">
+                    We are a young business and our first travellers&rsquo; stories are on their
+                    way. Travelled with Kaanha? We would love to hear how your trip went.
+                  </p>
+                  <a
+                    href={whatsappLink(
+                      'Namaste! I travelled with Kaanha Tours and Travels and would like to share my experience: ',
+                    )}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-primary mt-7 inline-flex"
+                  >
+                    <MessageCircle className="h-5 w-5" aria-hidden="true" />
+                    Share your experience
+                    <span className="sr-only"> on WhatsApp (opens in a new tab)</span>
+                  </a>
+                </div>
+              </div>
+            </Reveal>
+          )}
         </div>
       </section>
 
