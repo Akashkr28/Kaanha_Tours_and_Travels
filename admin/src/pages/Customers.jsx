@@ -84,7 +84,7 @@ export default function Customers() {
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
-        <h2 className="text-xl font-semibold text-slate-900">Bill to (Customers)</h2>
+        <h2 className="text-2xl font-semibold text-brand-900">Customers</h2>
         <input
           type="text"
           placeholder="Search…"
@@ -164,7 +164,7 @@ export default function Customers() {
           <tbody className="divide-y divide-slate-100">
             {filtered.map((c) =>
               editingId === c.id ? (
-                <tr key={c.id} className="bg-blue-50">
+                <tr key={c.id} className="bg-brand-50">
                   <td className="px-2 py-2 space-y-1">
                     <input className="field-input" placeholder="Name" value={editForm.name} onChange={ef('name')} />
                     <input className="field-input" placeholder="Alias" value={editForm.aliasName} onChange={ef('aliasName')} />
@@ -195,17 +195,17 @@ export default function Customers() {
               ) : (
                 <tr key={c.id} className="hover:bg-slate-50">
                   <td className="px-2 py-2">
-                    <Link to={`/customers/${c.id}`} className="font-medium text-blue-700 hover:underline">{c.name}</Link>
+                    <Link to={`/customers/${c.id}`} className="font-medium text-brand-700 hover:underline">{c.name}</Link>
                     {c.aliasName && <div className="text-xs text-slate-400">({c.aliasName})</div>}
                   </td>
                   <td className="px-2 py-2 font-mono text-xs text-slate-600">{c.gstin || '—'}</td>
                   <td className="px-2 py-2 text-slate-600">{c.phone || '—'}</td>
                   <td className="px-2 py-2 text-slate-600">{[c.city, c.state].filter(Boolean).join(', ') || '—'}</td>
                   <td className="px-2 py-2 text-center">
-                    <span className="rounded-full bg-blue-50 px-2 py-0.5 text-xs text-blue-700">{c._count?.invoices ?? 0}</span>
+                    <span className="rounded-full bg-brand-50 px-2 py-0.5 text-xs text-brand-700">{c._count?.invoices ?? 0}</span>
                   </td>
                   <td className="px-2 py-2 whitespace-nowrap text-right">
-                    <Link to={`/customers/${c.id}`} className="text-blue-600 hover:underline">View</Link>
+                    <Link to={`/customers/${c.id}`} className="text-brand-600 hover:underline">View</Link>
                     {' · '}
                     <button type="button" className="text-slate-600 hover:underline" onClick={() => startEdit(c)}>Edit</button>
                     {' · '}

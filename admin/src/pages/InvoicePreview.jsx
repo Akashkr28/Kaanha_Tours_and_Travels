@@ -69,7 +69,7 @@ export default function InvoicePreview() {
   const statusStyles = {
     DRAFT: 'bg-slate-100 text-slate-700',
     FINAL: 'bg-indigo-100 text-indigo-700',
-    SENT: 'bg-blue-100 text-blue-700',
+    SENT: 'bg-brand-100 text-brand-700',
     PAID: 'bg-emerald-100 text-emerald-700',
   };
 
@@ -80,7 +80,7 @@ export default function InvoicePreview() {
   return (
     <div>
       <div className="card">
-        <h2 className="mb-1 flex items-center gap-3 text-xl font-semibold text-slate-900">
+        <h2 className="mb-1 flex items-center gap-3 text-2xl font-semibold text-brand-900">
           Invoice {invoice.invoiceNumber}
           <span className={`rounded-full px-3 py-0.5 text-xs font-medium ${statusStyles[invoice.status] || statusStyles.DRAFT}`}>
             {invoice.status}

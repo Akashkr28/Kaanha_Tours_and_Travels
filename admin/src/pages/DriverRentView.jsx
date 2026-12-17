@@ -77,11 +77,11 @@ export default function DriverRentView() {
 
   return (
     <div>
-      <Link to="/driver-rent" className="text-sm text-blue-600 hover:underline">← Driver car rent</Link>
+      <Link to="/driver-rent" className="text-sm text-brand-600 hover:underline">← Driver car rent</Link>
       {error && <div className="my-3 rounded-md border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">{error}</div>}
 
       <div className="card mt-2">
-        <h2 className="mb-1 flex flex-wrap items-center gap-3 text-xl font-semibold text-slate-900">
+        <h2 className="mb-1 flex flex-wrap items-center gap-3 text-2xl font-semibold text-brand-900">
           Car rent bill {bill.billNumber}
           <span className={`rounded-full px-3 py-0.5 text-xs font-medium ${isPaid ? 'bg-emerald-100 text-emerald-700' : 'bg-yellow-100 text-yellow-700'}`}>
             {isPaid ? 'Received' : 'Pending'}
@@ -159,7 +159,7 @@ export default function DriverRentView() {
             <span className="text-emerald-700">
               Received {fmt(bill.amountReceived)}{bill.paidAt ? ` on ${date(bill.paidAt)}` : ''}.
             </span>
-            <button type="button" className="text-blue-600 hover:underline" onClick={markPending} disabled={busy === 'pay'}>
+            <button type="button" className="text-brand-600 hover:underline" onClick={markPending} disabled={busy === 'pay'}>
               Mark as pending again
             </button>
           </div>
@@ -178,7 +178,7 @@ export default function DriverRentView() {
           )}
           {upiQr && !upiQr.available && upiQr.reason === 'no-upi-id' && (
             <p className="mb-3 text-xs text-slate-500">
-              Tip: add your UPI ID in <Link to="/settings" className="text-blue-600 hover:underline">Settings</Link> to show a scan-to-pay QR here and on the PDF.
+              Tip: add your UPI ID in <Link to="/settings" className="text-brand-600 hover:underline">Settings</Link> to show a scan-to-pay QR here and on the PDF.
             </p>
           )}
           <div className="flex flex-wrap items-end gap-3">

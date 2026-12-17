@@ -11,6 +11,7 @@ import { whatsappLink } from '../data/site';
 export default function About() {
   const { proprietor } = about;
   // Placeholder entries (text in [SQUARE BRACKETS]) are never shown to visitors
+  const team = about.team.filter((t) => !t.name.trim().startsWith('['));
   const reviews = about.reviews.filter((r) => !r.quote.trim().startsWith('['));
   return (
     <>
@@ -135,9 +136,12 @@ export default function About() {
             eyebrow="Our team"
             title="The people who plan your trip"
           />
-          <ul className="mt-10 grid grid-cols-2 gap-5 lg:grid-cols-4">
-            {about.team.map((t, i) => (
-              <li key={i} className="rounded-card border border-line bg-white p-5 text-center">
+          <ul className="mt-10 flex flex-wrap justify-center gap-5">
+            {team.map((t, i) => (
+              <li
+                key={i}
+                className="w-[calc(50%-10px)] rounded-card border border-line bg-white p-5 text-center lg:w-[calc(25%-15px)]"
+              >
                 {t.photo ? (
                   <img
                     src={t.photo}
@@ -157,6 +161,11 @@ export default function About() {
                 )}
                 <h3 className="mt-4 break-words text-base font-bold sm:text-lg">{t.name}</h3>
                 <p className="mt-1 break-words text-sm text-muted">{t.role}</p>
+                {'qualification' in t && t.qualification && (
+                  <p className="mt-3 inline-block rounded-full bg-saffron/15 px-3 py-1 text-xs font-semibold text-saffron-deep">
+                    {t.qualification}
+                  </p>
+                )}
               </li>
             ))}
           </ul>

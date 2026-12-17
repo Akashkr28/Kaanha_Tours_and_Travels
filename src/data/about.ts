@@ -46,10 +46,18 @@ export const about = {
         'Elders, kids, extra luggage or tight budgets: we pick the right vehicle and pace for your family.',
     },
   ],
-  /** Team members. Leave `photo` empty to show initials. */
+  /**
+   * Team members. Leave `photo` empty to show initials; `qualification` is optional.
+   * Entries still in [SQUARE BRACKETS] are hidden.
+   */
   team: [
     { name: 'Abhay Kumar Singh', role: 'Proprietor', photo: '' },
-    { name: '[TEAM MEMBER NAME]', role: '[ROLE, e.g. Tour planner]', photo: '' },
+    {
+      name: 'Akash Kumar Singh',
+      role: 'Head of Technology & AI',
+      qualification: 'MCA, Amity University',
+      photo: '',
+    },
     { name: '[TEAM MEMBER NAME]', role: '[ROLE, e.g. Fleet manager]', photo: '' },
     { name: '[TEAM MEMBER NAME]', role: '[ROLE, e.g. Driver]', photo: '' },
   ],

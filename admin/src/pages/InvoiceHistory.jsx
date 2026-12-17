@@ -1,13 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { listInvoices, deleteInvoice, updatePaymentStatus } from '../api/client.js';
-
-const statusStyles = {
-  DRAFT: 'bg-slate-100 text-slate-700',
-  FINAL: 'bg-indigo-100 text-indigo-700',
-  SENT: 'bg-blue-100 text-blue-700',
-  PAID: 'bg-emerald-100 text-emerald-700',
-};
+import { Badge, EmptyRow, ErrorBanner, FilterTabs, PageHeader, PendingBadge, SummaryStrip, rupees } from '../components/ui.jsx';
 
 function daysPending(issuedAt) {
   return Math.floor((Date.now() - new Date(issuedAt).getTime()) / (1000 * 60 * 60 * 24));
@@ -70,121 +64,119 @@ export default function InvoiceHistory() {
     return true;
   });
 
-  const totalPending = invoices
-    .filter((inv) => inv.paymentStatus === 'PENDING' && inv.status !== 'DRAFT')
-    .reduce((s, inv) => s + inv.totalDue, 0);
+  const issued = invoices.filter((inv) => inv.status !== 'DRAFT');
+  const pendingInvoices = issued.filter((inv) => inv.paymentStatus === 'PENDING');
+  const totalPending = pendingInvoices.reduce((s, inv) => s + inv.totalDue, 0);
+  const totalReceived = issued.filter((inv) => inv.paymentStatus === 'RECEIVED').reduce((s, inv) => s + inv.totalDue, 0);
 
   return (
     <div>
+      <PageHeader title="Invoices" subtitle="Every customer invoice, newest first.">
+        <Link to="/new-trip" className="btn-primary">+ New trip</Link>
+      </PageHeader>
+
+      <ErrorBanner>{error}</ErrorBanner>
+
+      <SummaryStrip
+        items={[
+          { label: 'Invoices issued', value: issued.length },
+          { label: 'Received', value: rupees(totalReceived), className: 'text-emerald-700' },
+          { label: `Pending (${pendingInvoices.length})`, value: rupees(totalPending), className: totalPending > 0 ? 'text-accent-700' : 'text-brand-900' },
+        ]}
+      />
+
       <div className="mb-4 flex flex-wrap items-center gap-3">
-        <h2 className="text-xl font-semibold text-slate-900">Invoice history</h2>
+        <FilterTabs
+          value={filter}
+          onChange={setFilter}
+          options={[
+            { value: 'ALL', label: 'All', count: invoices.length },
+            { value: 'PENDING', label: 'Pending', count: pendingInvoices.length },
+            { value: 'RECEIVED', label: 'Received' },
+          ]}
+        />
         <input
-          type="text"
-          placeholder="Search customer, invoice #, route…"
-          className="field-input max-w-xs flex-1"
+          type="search"
+          aria-label="Search invoices"
+          placeholder="Search customer, invoice no. or place…"
+          className="field-input min-w-0 basis-full sm:basis-auto sm:flex-1 sm:max-w-xs"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
         />
-        <div className="flex gap-2">
-          {['ALL', 'PENDING', 'RECEIVED'].map((f) => (
-            <button
-              key={f}
-              type="button"
-              onClick={() => setFilter(f)}
-              className={`rounded-full px-3 py-1 text-xs font-medium transition-colors ${
-                filter === f ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-              }`}
-            >
-              {f === 'ALL' ? 'All' : f === 'PENDING' ? 'Pending' : 'Received'}
-            </button>
-          ))}
-        </div>
       </div>
 
-      {error && (
-        <div className="mb-4 rounded-md border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">{error}</div>
-      )}
-
-      {totalPending > 0 && (
-        <div className="mb-4 rounded-md border border-orange-200 bg-orange-50 px-3 py-2 text-sm text-orange-700">
-          Pending receivables: <strong>Rs. {Number(totalPending).toLocaleString('en-IN', { minimumFractionDigits: 2 })}</strong>
-        </div>
-      )}
-
-      <div className="card">
-        <table className="w-full text-sm">
+      <div className="card overflow-x-auto !p-2">
+        <table className="w-full min-w-[720px] text-sm">
           <thead>
-            <tr className="border-b border-slate-200 text-left text-slate-500">
-              <th className="px-2 py-2 font-medium">Invoice #</th>
-              <th className="px-2 py-2 font-medium">Customer</th>
-              <th className="px-2 py-2 font-medium">Trip</th>
-              <th className="px-2 py-2 font-medium">Issued</th>
-              <th className="px-2 py-2 font-medium text-right">Total due</th>
-              <th className="px-2 py-2 font-medium">Status</th>
-              <th className="px-2 py-2 font-medium">Payment</th>
-              <th className="px-2 py-2"></th>
+            <tr>
+              <th className="px-3 py-2.5">Invoice</th>
+              <th className="px-3 py-2.5">Customer & trip</th>
+              <th className="px-3 py-2.5 text-right">Amount</th>
+              <th className="px-3 py-2.5">Payment</th>
+              <th className="px-3 py-2.5"><span className="sr-only">Actions</span></th>
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-100">
             {filtered.map((inv) => {
-              const isPending = inv.paymentStatus === 'PENDING' && inv.status !== 'DRAFT';
               const dp = daysPending(inv.issuedAt);
               return (
                 <tr key={inv.id}>
-                  <td className="px-2 py-2 font-mono text-xs">{inv.invoiceNumber}</td>
-                  <td className="px-2 py-2">{inv.customer?.name}</td>
-                  <td className="px-2 py-2">{inv.trip?.pickupLocation} → {inv.trip?.dropLocation}</td>
-                  <td className="px-2 py-2">{new Date(inv.issuedAt).toLocaleDateString('en-IN')}</td>
-                  <td className="px-2 py-2 text-right">Rs. {Number(inv.totalDue).toFixed(2)}</td>
-                  <td className="px-2 py-2">
-                    <span className={`rounded-full px-2 py-0.5 text-xs font-medium ${statusStyles[inv.status] || statusStyles.DRAFT}`}>
-                      {inv.status}
-                    </span>
+                  <td className="whitespace-nowrap px-3 py-3 align-top">
+                    <Link to={`/invoices/${inv.id}`} className="font-mono text-xs font-medium text-brand-700 hover:underline">
+                      {inv.invoiceNumber}
+                    </Link>
+                    <p className="mt-0.5 text-xs text-slate-500">
+                      {new Date(inv.issuedAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}
+                    </p>
                   </td>
-                  <td className="px-2 py-2">
+                  <td className="px-3 py-3 align-top">
+                    <p className="font-medium text-slate-900">{inv.customer?.name}</p>
+                    <p className="mt-0.5 text-xs text-slate-500">
+                      {inv.trip?.pickupLocation} → {inv.trip?.dropLocation}
+                    </p>
+                  </td>
+                  <td className="whitespace-nowrap px-3 py-3 text-right align-top font-semibold tabular-nums text-slate-900">
+                    {rupees(inv.totalDue, { paise: true })}
+                  </td>
+                  <td className="px-3 py-3 align-top">
                     {inv.status === 'DRAFT' ? (
-                      <span className="text-xs text-slate-400">—</span>
+                      <Badge>Draft</Badge>
                     ) : inv.paymentStatus === 'RECEIVED' ? (
-                      <span className="flex items-center gap-1">
-                        <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-medium text-emerald-700">Received</span>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <Badge tone="success">✓ Received</Badge>
                         <button
                           type="button"
-                          title="Mark as pending"
-                          className="text-xs text-slate-400 hover:text-slate-600"
+                          className="text-xs text-slate-500 hover:text-slate-800 hover:underline"
                           onClick={() => handleMarkPending(inv)}
-                        >↩</button>
-                      </span>
+                        >
+                          Undo
+                        </button>
+                      </div>
                     ) : (
-                      <span className="flex items-center gap-1">
-                        <span className={`rounded-full px-2 py-0.5 text-xs font-medium ${
-                          dp > 30 ? 'bg-rose-100 text-rose-700' : dp > 7 ? 'bg-orange-100 text-orange-700' : 'bg-yellow-100 text-yellow-700'
-                        }`}>
-                          {dp}d pending
-                        </span>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <PendingBadge days={dp} />
                         <button
                           type="button"
-                          className="text-xs text-emerald-600 hover:text-emerald-800 hover:underline"
+                          className="rounded-md border border-emerald-200 bg-white px-2 py-0.5 text-xs font-medium text-emerald-700 hover:bg-emerald-50"
                           onClick={() => handleMarkReceived(inv)}
                         >
-                          ✓ Received
+                          Mark received
                         </button>
-                      </span>
+                      </div>
                     )}
                   </td>
-                  <td className="px-2 py-2 text-right whitespace-nowrap">
-                    <Link to={`/invoices/${inv.id}`} className="text-blue-600 hover:underline">View</Link>
-                    {' · '}
-                    <Link to={`/invoices/${inv.id}/edit`} className="text-blue-600 hover:underline">Edit</Link>
-                    {' · '}
-                    <button type="button" className="text-red-600 hover:underline" onClick={() => handleDelete(inv.id)}>Delete</button>
+                  <td className="whitespace-nowrap px-3 py-3 text-right align-top text-sm">
+                    <Link to={`/invoices/${inv.id}`} className="rounded px-1.5 py-1 font-medium text-brand-700 hover:bg-brand-50">View</Link>
+                    <Link to={`/invoices/${inv.id}/edit`} className="rounded px-1.5 py-1 font-medium text-brand-700 hover:bg-brand-50">Edit</Link>
+                    <button type="button" className="rounded px-1.5 py-1 font-medium text-red-600 hover:bg-red-50" onClick={() => handleDelete(inv.id)}>
+                      Delete
+                    </button>
                   </td>
                 </tr>
               );
             })}
             {filtered.length === 0 && (
-              <tr>
-                <td colSpan={8} className="py-4 text-center text-slate-400">No invoices</td>
-              </tr>
+              <EmptyRow colSpan={5}>{search || filter !== 'ALL' ? 'No invoices match.' : 'No invoices yet. Create a trip to make your first one.'}</EmptyRow>
             )}
           </tbody>
         </table>

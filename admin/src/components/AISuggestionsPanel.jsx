@@ -40,7 +40,7 @@ export default function AISuggestionsPanel({
             {suggestions.map((s, idx) => {
               const added = addedDescriptions.includes(s.description);
               return (
-                <div key={idx} className="rounded-md border border-blue-200 bg-blue-50 px-3 py-2 text-sm">
+                <div key={idx} className="rounded-md border border-brand-200 bg-brand-50 px-3 py-2 text-sm">
                   <p className="font-medium text-slate-900">{s.description}</p>
                   <p className="mt-0.5 text-slate-600">{s.reason}</p>
                   <button

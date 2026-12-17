@@ -64,7 +64,7 @@ export default function Drivers() {
 
   return (
     <div className="space-y-6">
-      <h2 className="text-xl font-semibold text-slate-900">Drivers</h2>
+      <h2 className="text-2xl font-semibold text-brand-900">Drivers</h2>
 
       {error && (
         <div className="rounded-md border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">{error}</div>
@@ -109,7 +109,7 @@ export default function Drivers() {
           <tbody className="divide-y divide-slate-100">
             {drivers.map((driver) =>
               editId === driver.id ? (
-                <tr key={driver.id} className="bg-blue-50">
+                <tr key={driver.id} className="bg-brand-50">
                   <td className="px-2 py-2">
                     <input className="field-input" value={editForm.name} onChange={(e) => setEditForm({ ...editForm, name: e.target.value })} />
                   </td>
@@ -132,12 +132,12 @@ export default function Drivers() {
                   <td className="px-2 py-2 text-slate-600">{driver.phone || '—'}</td>
                   <td className="px-2 py-2 text-slate-600 font-mono text-xs">{driver.licenseNo || '—'}</td>
                   <td className="px-2 py-2 text-center">
-                    <span className="rounded-full bg-blue-50 px-2 py-0.5 text-xs text-blue-700">{driver._count?.trips ?? 0}</span>
+                    <span className="rounded-full bg-brand-50 px-2 py-0.5 text-xs text-brand-700">{driver._count?.trips ?? 0}</span>
                   </td>
                   <td className="px-2 py-2 whitespace-nowrap text-right">
                     <Link to={`/driver-rent/new?driverId=${driver.id}`} className="text-emerald-700 hover:underline">Bill car rent</Link>
                     {' · '}
-                    <button type="button" className="text-blue-600 hover:underline" onClick={() => startEdit(driver)}>Edit</button>
+                    <button type="button" className="text-brand-600 hover:underline" onClick={() => startEdit(driver)}>Edit</button>
                     {' · '}
                     <button type="button" className="text-red-600 hover:underline" onClick={() => handleDelete(driver.id)}>Delete</button>
                   </td>

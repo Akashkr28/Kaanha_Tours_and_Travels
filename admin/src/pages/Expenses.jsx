@@ -14,7 +14,7 @@ const CATEGORY_COLORS = {
   DRIVER_FEE:  'bg-purple-100 text-purple-700',
   PETROL:      'bg-amber-100 text-amber-700',
   MAINTENANCE: 'bg-rose-100 text-rose-700',
-  TOLL:        'bg-blue-100 text-blue-700',
+  TOLL:        'bg-brand-100 text-brand-700',
   PERMIT:      'bg-teal-100 text-teal-700',
   OTHER:       'bg-slate-100 text-slate-600',
 };
@@ -86,7 +86,7 @@ export default function Expenses() {
 
   return (
     <div className="space-y-6">
-      <h2 className="text-xl font-semibold text-slate-900">Expenses</h2>
+      <h2 className="text-2xl font-semibold text-brand-900">Expenses</h2>
 
       {error && (
         <div className="rounded-md border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">{error}</div>
@@ -183,14 +183,14 @@ export default function Expenses() {
             <button
               type="button"
               onClick={() => setFilterCat('ALL')}
-              className={`rounded-full px-2.5 py-0.5 text-xs font-medium transition-colors ${filterCat === 'ALL' ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}`}
+              className={`rounded-full px-2.5 py-0.5 text-xs font-medium transition-colors ${filterCat === 'ALL' ? 'bg-brand-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}`}
             >All</button>
             {CATEGORIES.map((c) => (
               <button
                 key={c.value}
                 type="button"
                 onClick={() => setFilterCat(c.value)}
-                className={`rounded-full px-2.5 py-0.5 text-xs font-medium transition-colors ${filterCat === c.value ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}`}
+                className={`rounded-full px-2.5 py-0.5 text-xs font-medium transition-colors ${filterCat === c.value ? 'bg-brand-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}`}
               >{c.label}</button>
             ))}
           </div>

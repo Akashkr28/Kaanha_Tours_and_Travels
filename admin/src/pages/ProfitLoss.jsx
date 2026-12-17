@@ -27,7 +27,7 @@ export default function ProfitLoss() {
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
-        <h2 className="text-xl font-semibold text-slate-900">Profit & Loss</h2>
+        <h2 className="text-2xl font-semibold text-brand-900">Profit & Loss</h2>
         {data && (
           <select
             className="field-input w-32"
@@ -53,7 +53,7 @@ export default function ProfitLoss() {
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
             <div className="card">
               <p className="text-xs font-medium uppercase tracking-wide text-slate-500">Total revenue</p>
-              <p className="mt-1 text-xl font-bold text-blue-700">{fmt(data.totals.revenue)}</p>
+              <p className="mt-1 text-xl font-bold text-brand-700">{fmt(data.totals.revenue)}</p>
             </div>
             <div className="card">
               <p className="text-xs font-medium uppercase tracking-wide text-slate-500">Total cost</p>
@@ -110,7 +110,7 @@ export default function ProfitLoss() {
                 <tr className="border-t-2 border-slate-300 bg-slate-50 font-semibold">
                   <td className="px-2 py-2">Total</td>
                   <td className="px-2 py-2 text-center">{data.totals.invoiceCount}</td>
-                  <td className="px-2 py-2 text-right text-blue-700">{fmt(data.totals.revenue)}</td>
+                  <td className="px-2 py-2 text-right text-brand-700">{fmt(data.totals.revenue)}</td>
                   <td className="px-2 py-2 text-right text-slate-600">{fmt(data.totals.rentRevenue || 0)}</td>
                   <td className="px-2 py-2 text-right text-rose-600">{fmt(data.totals.cost)}</td>
                   <td className={`px-2 py-2 text-right ${profitColor(data.totals.profit)}`}>

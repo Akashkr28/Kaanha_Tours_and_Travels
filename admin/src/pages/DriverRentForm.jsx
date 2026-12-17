@@ -115,8 +115,8 @@ export default function DriverRentForm() {
   return (
     <form onSubmit={handleSubmit}>
       <div className="mb-4">
-        <Link to="/driver-rent" className="text-sm text-blue-600 hover:underline">← Driver car rent</Link>
-        <h2 className="mt-1 text-xl font-semibold text-slate-900">{isEdit ? 'Edit car rent bill' : 'New car rent bill'}</h2>
+        <Link to="/driver-rent" className="text-sm text-brand-600 hover:underline">← Driver car rent</Link>
+        <h2 className="mt-1 text-2xl font-semibold text-brand-900">{isEdit ? 'Edit car rent bill' : 'New car rent bill'}</h2>
       </div>
 
       {error && <div className="mb-4 rounded-md border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">{error}</div>}
@@ -132,7 +132,7 @@ export default function DriverRentForm() {
           </select>
           {drivers.length === 0 && (
             <p className="mt-1 text-xs text-slate-500">
-              No drivers yet. <Link to="/drivers" className="text-blue-600 hover:underline">Add one first</Link>.
+              No drivers yet. <Link to="/drivers" className="text-brand-600 hover:underline">Add one first</Link>.
             </p>
           )}
         </div>
@@ -186,7 +186,7 @@ export default function DriverRentForm() {
                 {' '}
                 <button
                   type="button"
-                  className="text-blue-600 hover:underline"
+                  className="text-brand-600 hover:underline"
                   onClick={() => {
                     setDaysEdited(false);
                     setForm((f) => ({ ...f, days: rentDays(f.startDate, f.endDate) }));

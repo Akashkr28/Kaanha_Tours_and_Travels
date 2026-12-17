@@ -86,7 +86,7 @@ export default function EditInvoice() {
 
   return (
     <form onSubmit={handleSubmit}>
-      <h2 className="mb-4 text-xl font-semibold text-slate-900">Edit invoice {invoice.invoiceNumber}</h2>
+      <h2 className="mb-4 text-2xl font-semibold text-brand-900">Edit invoice {invoice.invoiceNumber}</h2>
       {error && (
         <div className="mb-4 rounded-md border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">{error}</div>
       )}

@@ -29,9 +29,9 @@ export default function CustomerDetail() {
     <div className="space-y-6">
       <div className="flex items-center gap-3">
         <button type="button" onClick={() => navigate(-1)} className="text-sm text-slate-500 hover:text-slate-900">← Back</button>
-        <h2 className="text-xl font-semibold text-slate-900">{customer.name}</h2>
+        <h2 className="text-2xl font-semibold text-brand-900">{customer.name}</h2>
         {customer.aliasName && <span className="text-sm text-slate-500">({customer.aliasName})</span>}
-        <Link to={`/customers`} className="ml-auto text-xs text-blue-600 hover:underline">All customers</Link>
+        <Link to={`/customers`} className="ml-auto text-xs text-brand-600 hover:underline">All customers</Link>
       </div>
 
       {/* Customer info */}
@@ -59,7 +59,7 @@ export default function CustomerDetail() {
       {/* KPI cards */}
       <div className="grid grid-cols-3 gap-3">
         <div className="card py-3 text-center">
-          <p className="text-2xl font-bold text-blue-700">{fmt(totalBilled)}</p>
+          <p className="text-2xl font-bold text-brand-700">{fmt(totalBilled)}</p>
           <p className="text-xs text-slate-500 uppercase tracking-wide">Total billed</p>
         </div>
         <div className="card py-3 text-center">
@@ -92,7 +92,7 @@ export default function CustomerDetail() {
                 return (
                   <tr key={inv.id} className="hover:bg-slate-50">
                     <td className="px-2 py-2 font-mono text-xs">
-                      <Link to={`/invoices/${inv.id}`} className="text-blue-600 hover:underline">{inv.invoiceNumber}</Link>
+                      <Link to={`/invoices/${inv.id}`} className="text-brand-600 hover:underline">{inv.invoiceNumber}</Link>
                     </td>
                     <td className="px-2 py-2 text-slate-500">{new Date(inv.issuedAt).toLocaleDateString('en-IN')}</td>
                     <td className="px-2 py-2 text-slate-600">
@@ -119,7 +119,7 @@ export default function CustomerDetail() {
             <tfoot>
               <tr className="border-t-2 border-slate-300 bg-slate-50 font-semibold">
                 <td colSpan={3} className="px-2 py-2 text-slate-600">{customer.invoices.length} invoice{customer.invoices.length !== 1 ? 's' : ''}</td>
-                <td className="px-2 py-2 text-right text-blue-700">{fmt(totalBilled)}</td>
+                <td className="px-2 py-2 text-right text-brand-700">{fmt(totalBilled)}</td>
                 <td></td>
               </tr>
             </tfoot>
@@ -152,7 +152,7 @@ export default function CustomerDetail() {
                   <td className="px-2 py-2 text-right">{trip.totalKm}</td>
                   <td className="px-2 py-2">
                     {trip.invoice ? (
-                      <Link to={`/invoices/${trip.invoice.id}`} className="text-xs text-blue-600 hover:underline">
+                      <Link to={`/invoices/${trip.invoice.id}`} className="text-xs text-brand-600 hover:underline">
                         {trip.invoice.invoiceNumber}
                       </Link>
                     ) : (
