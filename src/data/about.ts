@@ -52,6 +52,7 @@ export const about = {
    */
   team: [
     { name: 'Abhay Kumar Singh', role: 'Proprietor', photo: '' },
+    { name: 'Rina Singh', role: 'Business Partner', photo: '' },
     {
       name: 'Akash Kumar Singh',
       role: 'Head of Technology & AI',
