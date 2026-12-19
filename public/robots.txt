@@ -3,4 +3,4 @@ Allow: /
 Disallow: /admin
 Disallow: /api/
 
-Sitemap: https://www.example.com/sitemap.xml
+Sitemap: https://kaanhatravels.com/sitemap.xml

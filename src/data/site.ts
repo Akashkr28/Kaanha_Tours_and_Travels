@@ -9,7 +9,7 @@ export const site = {
   shortName: 'Kaanha Tours',
   tagline: 'Every journey, planned like family.',
   /** Live site URL, no trailing slash. Also update public/robots.txt. */
-  url: 'https://www.example.com',
+  url: 'https://kaanhatravels.com',
   phone: {
     /** Shown on the page */
     display: '+91 99554 41904',
