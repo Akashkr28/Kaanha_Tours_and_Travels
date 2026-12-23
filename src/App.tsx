@@ -12,6 +12,10 @@ const About = lazy(pageLoaders.about);
 const Gallery = lazy(pageLoaders.gallery);
 const Contact = lazy(pageLoaders.contact);
 const PlanTrip = lazy(pageLoaders.planTrip);
+const Book = lazy(pageLoaders.book);
+const RefundPolicy = lazy(pageLoaders.refundPolicy);
+const Terms = lazy(pageLoaders.terms);
+const PrivacyPolicy = lazy(pageLoaders.privacyPolicy);
 const NotFound = lazy(pageLoaders.notFound);
 
 function PageFallback() {
@@ -39,6 +43,10 @@ export default function App() {
           <Route path="gallery" element={<Gallery />} />
           <Route path="contact" element={<Contact />} />
           <Route path="plan-trip" element={<PlanTrip />} />
+          <Route path="book" element={<Book />} />
+          <Route path="refund-policy" element={<RefundPolicy />} />
+          <Route path="terms" element={<Terms />} />
+          <Route path="privacy-policy" element={<PrivacyPolicy />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>

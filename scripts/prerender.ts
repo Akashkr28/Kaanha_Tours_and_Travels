@@ -26,6 +26,10 @@ const routes = [
   '/gallery',
   '/contact',
   '/plan-trip',
+  '/book',
+  '/refund-policy',
+  '/terms',
+  '/privacy-policy',
 ];
 
 const HEAD_RE = /<!--head:start-->[\s\S]*?<!--head:end-->/;

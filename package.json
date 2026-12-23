@@ -19,6 +19,7 @@
     "sitemap": "tsx scripts/generate-sitemap.ts",
     "dev:admin": "npm --prefix admin run dev",
     "build:admin": "npm --prefix admin run build",
+    "db:local": "bash scripts/local-db.sh",
     "db:migrate": "prisma migrate deploy",
     "db:migrate:dev": "prisma migrate dev",
     "billing:create-admin": "tsx --env-file-if-exists=.env scripts/create-admin.ts",

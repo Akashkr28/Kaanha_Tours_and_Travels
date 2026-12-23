@@ -113,3 +113,10 @@ export const deleteRentBill = (id) => apiClient.delete(`/driver-rent/${id}`).the
 export const fetchRentBillPdf = (id) =>
   apiClient.get(`/driver-rent/${id}/pdf`, { responseType: 'blob' }).then((res) => res.data);
 export const getRentBillUpiQr = (id) => apiClient.get(`/driver-rent/${id}/upi-qr`).then((res) => res.data);
+
+// Website pre-bookings (customers book at /book)
+export const listBookings = () => apiClient.get('/bookings').then((res) => res.data);
+export const updateBooking = (id, data) => apiClient.patch(`/bookings/${id}`, data).then((res) => res.data);
+export const deleteBooking = (id) => apiClient.delete(`/bookings/${id}`).then((res) => res.data);
+export const markAdvanceReceived = (id) => apiClient.post(`/bookings/${id}/advance-received`).then((res) => res.data);
+export const refundAdvance = (id, note) => apiClient.post(`/bookings/${id}/refund`, { note }).then((res) => res.data);

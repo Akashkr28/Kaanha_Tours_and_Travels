@@ -20,6 +20,10 @@ const pages: { path: string; priority: string; changefreq: string }[] = [
   { path: '/gallery', priority: '0.5', changefreq: 'monthly' },
   { path: '/contact', priority: '0.7', changefreq: 'yearly' },
   { path: '/plan-trip', priority: '0.8', changefreq: 'monthly' },
+  { path: '/book', priority: '0.8', changefreq: 'yearly' },
+  { path: '/refund-policy', priority: '0.3', changefreq: 'yearly' },
+  { path: '/terms', priority: '0.3', changefreq: 'yearly' },
+  { path: '/privacy-policy', priority: '0.3', changefreq: 'yearly' },
 ];
 
 const xml = `<?xml version="1.0" encoding="UTF-8"?>

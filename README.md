@@ -49,7 +49,7 @@ cp .env.example .env
 
 | Variable       | Default                      | Purpose                                                                         |
 | -------------- | ---------------------------- | ------------------------------------------------------------------------------- |
-| `API_PORT`     | `3001`                       | Port of the Express server. In development the Vite proxy forwards `/api` here. |
+| `API_PORT`     | `3011`                       | Port of the Express server. In development the Vite proxy forwards `/api` here. |
 | `PORT`         |                              | Used in production when `API_PORT` is not set (most hosts set this for you).    |
 | `ENQUIRY_FILE` | `server/data/enquiries.json` | Where enquiries are saved.                                                      |
 
@@ -57,7 +57,7 @@ cp .env.example .env
 
 | Command                         | What it does                                                                                                                  |
 | ------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| `npm run dev`                   | Runs the website (http://localhost:5173), the API (port 3001) and the billing admin (http://localhost:5173/admin/) together.  |
+| `npm run dev`                   | Runs the website (http://localhost:5280), the API (port 3011) and the billing admin (http://localhost:5280/admin/) together.  |
 | `npm run dev:web`               | Frontend only.                                                                                                                |
 | `npm run dev:api`               | API only, restarts on changes.                                                                                                |
 | `npm run build`                 | Production build: sitemap, type-check, client bundle, prerendered HTML in `dist/`, and the compiled server in `server/dist/`. |

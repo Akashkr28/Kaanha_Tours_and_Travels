@@ -196,6 +196,47 @@ model Enquiry {
   @@index([createdAt])
 }
 
+// Ride pre-booked by a customer on the website (/book) for a future date.
+// Staff see these at /admin/bookings and move them NEW → CONFIRMED → COMPLETED (or CANCELLED).
+model Booking {
+  id         Int      @id @default(autoincrement())
+  ref        String   @unique // short code shown to the customer, e.g. KB-7Q4M2X
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  name       String
+  phone      String
+  tripType   String // airport, outstation, local, package
+  pickup     String
+  drop       String?
+  travelDate String // YYYY-MM-DD
+  pickupTime String? // HH:MM, 24-hour
+  returnDate String? // YYYY-MM-DD, round trips only
+  car        String?
+  passengers Int?
+  notes      String?
+  status     String   @default("NEW") // NEW, CONFIRMED, COMPLETED, CANCELLED
+  staffNote  String?
+  ip         String?
+  userAgent  String?
+
+  // Refundable advance (see /refund-policy). Amounts are in paise: 10000 = ₹100.
+  advanceAmount     Int       @default(0)
+  // UNPAID, SUBMITTED (customer gave a UPI reference, staff to check), PAID,
+  // REFUND_PENDING (gateway is processing it), REFUNDED
+  paymentStatus     String    @default("UNPAID")
+  paymentMethod     String? // RAZORPAY or UPI
+  razorpayOrderId   String?   @unique
+  razorpayPaymentId String?   @unique
+  upiRef            String? // 12-digit UPI reference (UTR) typed by the customer
+  paidAt            DateTime?
+  refundId          String? // Razorpay refund id, or what staff noted for a manual UPI refund
+  refundedAt        DateTime?
+  refundNote        String?
+
+  @@index([travelDate])
+  @@index([status])
+}
+
 // Car rent charged to a driver who takes one of your cars for his own order:
 // days × rate per day, plus each toll as its own line, minus any advance.
 model DriverRentBill {

@@ -8,7 +8,10 @@ import logo from '../assets/logo.jpeg';
 const navGroups = [
   {
     label: null,
-    items: [{ to: '/', label: 'Dashboard', icon: 'dashboard', end: true }],
+    items: [
+      { to: '/', label: 'Dashboard', icon: 'dashboard', end: true },
+      { to: '/bookings', label: 'Website bookings', icon: 'calendar' },
+    ],
   },
   {
     label: 'Billing',

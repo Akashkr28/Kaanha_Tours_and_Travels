@@ -4,6 +4,12 @@ import Logo from './Logo';
 import { navLinks } from '../data/nav';
 import { emailLink, fullAddress, phoneLink, site } from '../data/site';
 
+const legalLinks = [
+  { to: '/terms', label: 'Terms' },
+  { to: '/privacy-policy', label: 'Privacy' },
+  { to: '/refund-policy', label: 'Refund policy' },
+];
+
 export default function Footer() {
   const year = new Date().getFullYear();
   return (
@@ -54,6 +60,15 @@ export default function Footer() {
       <div className="border-t border-white/10">
         <p className="container-site py-5 text-sm" suppressHydrationWarning>
           &copy; {year} {site.name}. All rights reserved.
+          {legalLinks.map((l) => (
+            <Link
+              key={l.to}
+              to={l.to}
+              className="ml-4 inline-flex min-h-tap items-center underline-offset-4 hover:text-saffron hover:underline"
+            >
+              {l.label}
+            </Link>
+          ))}
           <a
             href="/admin/"
             rel="nofollow"

@@ -4,6 +4,7 @@ import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { config } from './config.js';
 import { enquiryRouter } from './routes/enquiry.js';
+import { bookingRouter, razorpayWebhookHandler } from './routes/booking.js';
 import type { EnquiryService } from './services/enquiryService.js';
 import { logger } from './lib/logger.js';
 import { createBillingRouter, createFaresRouter } from './billing/index.js';
@@ -37,12 +38,16 @@ export function createApp(service: EnquiryService) {
   // Public rates for the fare estimator, read from the billing Rate Cards
   app.use('/api/fares', createFaresRouter());
 
+  // Razorpay webhook needs the raw body to check its signature, so it comes before express.json
+  app.post('/api/payments/razorpay/webhook', ...razorpayWebhookHandler());
+
   app.use(express.json({ limit: '20kb' }));
 
   app.get('/api/health', (_req, res) => {
     res.json({ ok: true });
   });
   app.use('/api', enquiryRouter(service));
+  app.use('/api', bookingRouter());
   app.use('/api', (_req, res) => {
     res.status(404).json({ ok: false, error: 'Not found' });
   });

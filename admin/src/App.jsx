@@ -18,6 +18,7 @@ import CustomerDetail from './pages/CustomerDetail.jsx';
 import DriverRentBills from './pages/DriverRentBills.jsx';
 import DriverRentForm from './pages/DriverRentForm.jsx';
 import DriverRentView from './pages/DriverRentView.jsx';
+import Bookings from './pages/Bookings.jsx';
 
 export default function App() {
   return (
@@ -49,6 +50,7 @@ export default function App() {
         <Route path="driver-rent/new" element={<DriverRentForm />} />
         <Route path="driver-rent/:id" element={<DriverRentView />} />
         <Route path="driver-rent/:id/edit" element={<DriverRentForm />} />
+        <Route path="bookings" element={<Bookings />} />
       </Route>
     </Routes>
   );

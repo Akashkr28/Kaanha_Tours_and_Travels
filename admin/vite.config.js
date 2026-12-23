@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 
 // Admin billing app, served by the website server at /admin.
-// In development it runs on port 5174; the website dev server (5173) proxies /admin to it.
+// In development it runs on port 5281; the website dev server (5280) proxies /admin to it.
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   base: '/admin/',
@@ -14,10 +14,10 @@ export default defineConfig({
     emptyOutDir: true,
   },
   server: {
-    port: 5174,
+    port: 5281,
     strictPort: true,
     proxy: {
-      '/api': `http://localhost:${process.env.API_PORT ?? 3001}`,
+      '/api': `http://localhost:${process.env.API_PORT ?? 3011}`,
     },
   },
 });
