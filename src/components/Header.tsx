@@ -66,7 +66,7 @@ export default function Header() {
         <Logo />
 
         <nav aria-label="Main" className="hidden lg:block">
-          <ul className="flex items-center gap-7">
+          <ul className="flex items-center gap-4 whitespace-nowrap xl:gap-7">
             {navLinks.map((l) => (
               <li key={l.to}>
                 <NavLink to={l.to} className={linkClass}>

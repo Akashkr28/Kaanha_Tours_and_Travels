@@ -6,7 +6,22 @@ import SectionHeading from '../components/SectionHeading';
 import ContactCta from '../components/ContactCta';
 import { about } from '../data/about';
 import { initials } from '../lib/format';
-import { whatsappLink } from '../data/site';
+import { site, whatsappLink } from '../data/site';
+
+function GoogleReviewButton() {
+  return (
+    <a
+      href={site.googleReviewUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="btn-primary"
+    >
+      <Star className="h-5 w-5" aria-hidden="true" />
+      Review us on Google
+      <span className="sr-only"> (opens in a new tab)</span>
+    </a>
+  );
+}
 
 export default function About() {
   const { proprietor } = about;
@@ -176,22 +191,27 @@ export default function About() {
         <div className="container-site">
           <SectionHeading id="reviews-title" eyebrow="Reviews" title="What travellers say" />
           {reviews.length > 0 ? (
-            <ul className="mt-10 grid gap-6 md:grid-cols-3">
-              {reviews.map((r, i) => (
-                <li key={i}>
-                  <figure className="flex h-full flex-col rounded-card border border-line bg-page p-6">
-                    <Quote className="h-7 w-7 text-saffron-deep" aria-hidden="true" />
-                    <blockquote className="mt-4 flex-1 text-[17px] leading-relaxed">
-                      {r.quote}
-                    </blockquote>
-                    <figcaption className="mt-5 border-t border-line pt-4">
-                      <span className="block font-semibold">{r.name}</span>
-                      <span className="text-sm text-muted">{r.trip}</span>
-                    </figcaption>
-                  </figure>
-                </li>
-              ))}
-            </ul>
+            <>
+              <ul className="mt-10 grid gap-6 md:grid-cols-3">
+                {reviews.map((r, i) => (
+                  <li key={i}>
+                    <figure className="flex h-full flex-col rounded-card border border-line bg-page p-6">
+                      <Quote className="h-7 w-7 text-saffron-deep" aria-hidden="true" />
+                      <blockquote className="mt-4 flex-1 text-[17px] leading-relaxed">
+                        {r.quote}
+                      </blockquote>
+                      <figcaption className="mt-5 border-t border-line pt-4">
+                        <span className="block font-semibold">{r.name}</span>
+                        <span className="text-sm text-muted">{r.trip}</span>
+                      </figcaption>
+                    </figure>
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-8 text-center">
+                <GoogleReviewButton />
+              </div>
+            </>
           ) : (
             <Reveal>
               <div className="relative mx-auto mt-10 max-w-3xl overflow-hidden rounded-card-lg border border-line bg-page px-6 py-12 text-center sm:px-12">
@@ -216,18 +236,21 @@ export default function About() {
                     We are a young business and our first travellers&rsquo; stories are on their
                     way. Travelled with Kaanha? We would love to hear how your trip went.
                   </p>
-                  <a
-                    href={whatsappLink(
-                      'Namaste! I travelled with Kaanha Tours and Travels and would like to share my experience: ',
-                    )}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-primary mt-7 inline-flex"
-                  >
-                    <MessageCircle className="h-5 w-5" aria-hidden="true" />
-                    Share your experience
-                    <span className="sr-only"> on WhatsApp (opens in a new tab)</span>
-                  </a>
+                  <div className="mt-7 flex flex-wrap justify-center gap-3">
+                    <GoogleReviewButton />
+                    <a
+                      href={whatsappLink(
+                        'Namaste! I travelled with Kaanha Tours and Travels and would like to share my experience: ',
+                      )}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-outline"
+                    >
+                      <MessageCircle className="h-5 w-5" aria-hidden="true" />
+                      Tell us on WhatsApp
+                      <span className="sr-only"> (opens in a new tab)</span>
+                    </a>
+                  </div>
                 </div>
               </div>
             </Reveal>

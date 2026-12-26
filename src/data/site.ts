@@ -19,6 +19,9 @@ export const site = {
   /** WhatsApp number: country code + number, digits only (used for wa.me links) */
   whatsapp: '919955441904',
   email: 'abhay.singh630@gmail.com',
+  /** Opens the review form of our Google Business Profile (same link as brand/review QR) */
+  googleReviewUrl:
+    'https://search.google.com/local/writereview?placeid=ChIJH27FCEuLvkMR4JZiowbIFfE',
   address: {
     street: '81/D, Near Shiv Sai Mandir Dwar, Shiv Sai Mandir Line, Birsanagar',
     locality: 'Jamshedpur',
